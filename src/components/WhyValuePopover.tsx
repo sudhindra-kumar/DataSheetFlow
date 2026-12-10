@@ -51,14 +51,14 @@ export function WhyValuePopover() {
     const { cell, vendorName } = whyTarget;
     return (
       <div
-        className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/60 backdrop-blur-xs p-0 sm:p-4"
+        className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/70 p-0 sm:p-4"
         role="dialog"
         aria-modal="true"
         aria-label={`Why this value: ${cell.requirementLabel}`}
         onClick={closeWhyPopover}
       >
         <div
-          className="dsf-surface-strong w-full sm:max-w-lg max-h-[85vh] overflow-y-auto rounded-t-2xl sm:rounded-2xl border border-[var(--border-strong)] p-5 space-y-4 text-xs"
+          className="dsf-surface-strong w-full sm:max-w-lg max-h-[85vh] overflow-y-auto rounded-t-2xl sm:rounded-[2px] border border-[var(--border-strong)] p-5 space-y-4 text-xs"
           onClick={(e) => e.stopPropagation()}
         >
           <div className="flex items-start justify-between gap-3 border-b border-[var(--border)] pb-3">
@@ -82,7 +82,7 @@ export function WhyValuePopover() {
           </div>
 
           {/* 1. Value shown + raw value */}
-          <section className="rounded-xl border border-[var(--border)] bg-[var(--surface-subtle)] p-3 space-y-1">
+          <section className="rounded-[2px] border border-[var(--border)] bg-[var(--surface-subtle)] p-3 space-y-1">
             <div className="font-semibold text-[var(--text)]">1. Value &amp; Requirement</div>
             <div className="grid grid-cols-2 gap-2 font-mono text-[11px]">
               <div>
@@ -97,7 +97,7 @@ export function WhyValuePopover() {
           </section>
 
           {/* 2. Source */}
-          <section className="rounded-xl border border-[var(--border)] bg-[var(--surface-subtle)] p-3 space-y-1.5">
+          <section className="rounded-[2px] border border-[var(--border)] bg-[var(--surface-subtle)] p-3 space-y-1.5">
             <div className="flex items-center gap-1.5 font-semibold text-[var(--text)]">
               <FileText className="h-3.5 w-3.5 text-[var(--accent)]" />
               <span>2. Source</span>
@@ -113,7 +113,7 @@ export function WhyValuePopover() {
           </section>
 
           {/* 3. Margin / Conversion */}
-          <section className="rounded-xl border border-[var(--border)] bg-[var(--surface-subtle)] p-3 space-y-1">
+          <section className="rounded-[2px] border border-[var(--border)] bg-[var(--surface-subtle)] p-3 space-y-1">
             <div className="flex items-center gap-1.5 font-semibold text-[var(--text)]">
               <ArrowRightLeft className="h-3.5 w-3.5 text-[var(--accent)]" />
               <span>3. Comparison Margin</span>
@@ -124,7 +124,7 @@ export function WhyValuePopover() {
           </section>
 
           {/* 4. Rule / Clause */}
-          <section className="rounded-xl border border-[var(--border)] bg-[var(--surface-subtle)] p-3 space-y-1">
+          <section className="rounded-[2px] border border-[var(--border)] bg-[var(--surface-subtle)] p-3 space-y-1">
             <div className="flex items-center gap-1.5 font-semibold text-[var(--text)]">
               <Scale className="h-3.5 w-3.5 text-[var(--accent)]" />
               <span>4. Governing Rule</span>
@@ -134,7 +134,7 @@ export function WhyValuePopover() {
           </section>
 
           {/* 5. Readers */}
-          <section className="rounded-xl border border-[var(--border)] bg-[var(--surface-subtle)] p-3 space-y-1">
+          <section className="rounded-[2px] border border-[var(--border)] bg-[var(--surface-subtle)] p-3 space-y-1">
             <div className="flex items-center gap-1.5 font-semibold text-[var(--text)]">
               <Users className="h-3.5 w-3.5 text-[var(--accent)]" />
               <span>5. Evaluation Reader</span>
@@ -145,7 +145,7 @@ export function WhyValuePopover() {
           </section>
 
           {/* 6. Status & Consequence */}
-          <section className="rounded-xl border border-[var(--border)] bg-[var(--surface-subtle)] p-3 space-y-1.5">
+          <section className="rounded-[2px] border border-[var(--border)] bg-[var(--surface-subtle)] p-3 space-y-1.5">
             <div className="flex items-center justify-between gap-2">
               <span className="font-semibold text-[var(--text)]">6. Status</span>
               <StatusBadge status={cell.status} compact />
@@ -169,7 +169,7 @@ export function WhyValuePopover() {
           </section>
 
           {/* 7. Remediation / Change info */}
-          <section className="rounded-xl border border-[var(--border)] bg-[var(--surface-subtle)] p-3 space-y-1">
+          <section className="rounded-[2px] border border-[var(--border)] bg-[var(--surface-subtle)] p-3 space-y-1">
             <div className="flex items-center gap-1.5 font-semibold text-[var(--text)]">
               <History className="h-3.5 w-3.5 text-[var(--accent)]" />
               <span>7. Compliance Path</span>
@@ -208,14 +208,14 @@ export function WhyValuePopover() {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/60 backdrop-blur-xs p-0 sm:p-4"
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/70 p-0 sm:p-4"
       role="dialog"
       aria-modal="true"
       aria-label={`Why this value: ${claim.label}`}
       onClick={closeWhyPopover}
     >
       <div
-        className="dsf-surface-strong w-full sm:max-w-lg max-h-[85vh] overflow-y-auto rounded-t-2xl sm:rounded-2xl border border-[var(--border-strong)] p-5 space-y-3.5 text-xs"
+        className="dsf-surface-strong w-full sm:max-w-lg max-h-[85vh] overflow-y-auto rounded-t-2xl sm:rounded-[2px] border border-[var(--border-strong)] p-5 space-y-3.5 text-xs"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-3 border-b border-[var(--border)] pb-3">
@@ -237,7 +237,7 @@ export function WhyValuePopover() {
         </div>
 
         {/* 1. Value shown + raw value */}
-        <section className="rounded-xl border border-[var(--border)] bg-[var(--surface-subtle)] p-3 space-y-1">
+        <section className="rounded-[2px] border border-[var(--border)] bg-[var(--surface-subtle)] p-3 space-y-1">
           <div className="font-semibold text-[var(--text)]">1. Value &amp; Raw Source Text</div>
           <div className="grid grid-cols-2 gap-2 font-mono text-[11px]">
             <div>
@@ -252,7 +252,7 @@ export function WhyValuePopover() {
         </section>
 
         {/* 2. Source + Show on document */}
-        <section className="rounded-xl border border-[var(--border)] bg-[var(--surface-subtle)] p-3 space-y-1.5">
+        <section className="rounded-[2px] border border-[var(--border)] bg-[var(--surface-subtle)] p-3 space-y-1.5">
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-1.5 font-semibold text-[var(--text)]">
               <FileText className="h-3.5 w-3.5 text-[var(--accent)]" />
@@ -262,7 +262,7 @@ export function WhyValuePopover() {
               <button
                 type="button"
                 onClick={handleShowOnDoc}
-                className="inline-flex items-center gap-1 rounded-full border border-[var(--accent)] bg-[var(--accent-soft)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--accent)] hover:opacity-90"
+                className="inline-flex items-center gap-1 rounded-[2px] border border-[var(--accent)] bg-[var(--accent-soft)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--accent)] hover:opacity-90"
               >
                 <Eye className="h-3 w-3" />
                 <span>Show on document</span>
@@ -282,7 +282,7 @@ export function WhyValuePopover() {
         </section>
 
         {/* 3. Unit conversion (if changed) */}
-        <section className="rounded-xl border border-[var(--border)] bg-[var(--surface-subtle)] p-3 space-y-1">
+        <section className="rounded-[2px] border border-[var(--border)] bg-[var(--surface-subtle)] p-3 space-y-1">
           <div className="flex items-center gap-1.5 font-semibold text-[var(--text)]">
             <ArrowRightLeft className="h-3.5 w-3.5 text-[var(--accent)]" />
             <span>3. Unit Conversion</span>
@@ -298,7 +298,7 @@ export function WhyValuePopover() {
         </section>
 
         {/* 4. Rule (if calculated) */}
-        <section className="rounded-xl border border-[var(--border)] bg-[var(--surface-subtle)] p-3 space-y-1.5">
+        <section className="rounded-[2px] border border-[var(--border)] bg-[var(--surface-subtle)] p-3 space-y-1.5">
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-1.5 font-semibold text-[var(--text)]">
               <Scale className="h-3.5 w-3.5 text-[var(--accent)]" />
@@ -306,7 +306,7 @@ export function WhyValuePopover() {
             </div>
             {linkedRule && (
               <span
-                className="rounded-full border px-2 py-0.5 text-[10px] font-semibold"
+                className="rounded-[2px] border px-2 py-0.5 text-[10px] font-semibold"
                 style={
                   linkedRule.clauseVerified
                     ? {
@@ -345,7 +345,7 @@ export function WhyValuePopover() {
         </section>
 
         {/* 5. Readers */}
-        <section className="rounded-xl border border-[var(--border)] bg-[var(--surface-subtle)] p-3 space-y-1.5">
+        <section className="rounded-[2px] border border-[var(--border)] bg-[var(--surface-subtle)] p-3 space-y-1.5">
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-1.5 font-semibold text-[var(--text)]">
               <Users className="h-3.5 w-3.5 text-[var(--accent)]" />
@@ -375,7 +375,7 @@ export function WhyValuePopover() {
         </section>
 
         {/* 6. Status + who approved/changed it + reason */}
-        <section className="rounded-xl border border-[var(--border)] bg-[var(--surface-subtle)] p-3 space-y-1.5">
+        <section className="rounded-[2px] border border-[var(--border)] bg-[var(--surface-subtle)] p-3 space-y-1.5">
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-1.5 font-semibold text-[var(--text)]">
               <CheckCircle2 className="h-3.5 w-3.5 text-[var(--accent)]" />
@@ -418,7 +418,7 @@ export function WhyValuePopover() {
         </section>
 
         {/* 7. Change history */}
-        <section className="rounded-xl border border-[var(--border)] bg-[var(--surface-subtle)] p-3 space-y-1.5">
+        <section className="rounded-[2px] border border-[var(--border)] bg-[var(--surface-subtle)] p-3 space-y-1.5">
           <div className="flex items-center gap-1.5 font-semibold text-[var(--text)]">
             <History className="h-3.5 w-3.5 text-[var(--accent)]" />
             <span>7. Change History ({claim.history.length})</span>

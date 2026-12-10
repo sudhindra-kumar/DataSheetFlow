@@ -98,7 +98,7 @@ export function SystemStatusModal() {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/65 backdrop-blur-xs p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4"
       role="dialog"
       aria-modal="true"
       aria-label="System Status"
@@ -126,7 +126,7 @@ export function SystemStatusModal() {
         </div>
 
         <div className="mt-4 overflow-y-auto space-y-5 pr-1">
-          <div className="divide-y divide-[var(--border)] rounded-2xl border border-[var(--border)] bg-[var(--surface-subtle)]">
+          <div className="divide-y divide-[var(--border)] rounded-[2px] border border-[var(--border)] bg-[var(--surface-subtle)]">
             {rows.map((r) => {
               const Icon = r.Icon;
               const toneStyle = r.ok
@@ -151,7 +151,7 @@ export function SystemStatusModal() {
                 <div key={r.key} className="flex items-center justify-between gap-4 p-3.5 text-xs">
                   <div className="flex items-start gap-3">
                     <span
-                      className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border"
+                      className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-[2px] border"
                       style={toneStyle}
                     >
                       <Icon className="h-4 w-4" />
@@ -163,7 +163,7 @@ export function SystemStatusModal() {
                   </div>
 
                   <span
-                    className="inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[11px] font-medium shrink-0"
+                    className="inline-flex items-center gap-1 rounded-[2px] border px-2.5 py-1 text-[11px] font-medium shrink-0"
                     style={toneStyle}
                   >
                     {r.ok ? (
@@ -189,7 +189,7 @@ export function SystemStatusModal() {
                 <button
                   type="button"
                   onClick={() => clearRecentApiCalls()}
-                  className="inline-flex items-center gap-1 rounded-full border border-[var(--border)] px-2.5 py-0.5 text-[11px] text-[var(--text-muted)] hover:text-[var(--text)] hover:border-[var(--border-strong)]"
+                  className="inline-flex items-center gap-1 rounded-[2px] border border-[var(--border)] px-2.5 py-0.5 text-[11px] text-[var(--text-muted)] hover:text-[var(--text)] hover:border-[var(--border-strong)]"
                 >
                   <Trash2 className="h-3 w-3" />
                   <span>Clear</span>
@@ -197,7 +197,7 @@ export function SystemStatusModal() {
               )}
             </div>
 
-            <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface-subtle)] overflow-hidden">
+            <div className="rounded-[2px] border border-[var(--border)] bg-[var(--surface-subtle)] overflow-hidden">
               {apiCalls.length === 0 ? (
                 <div className="p-4 text-xs text-[var(--text-muted)]">
                   No API calls recorded yet in this session.
@@ -232,7 +232,7 @@ export function SystemStatusModal() {
                           </div>
                           <div className="flex items-center gap-2 shrink-0">
                             <span
-                              className="rounded-full border px-2 py-0.5 font-mono text-[10px] font-semibold"
+                              className="rounded-[2px] border px-2 py-0.5 font-mono text-[10px] font-semibold"
                               style={statusStyle}
                             >
                               {call.status === 0 ? 'NET ERR' : call.status}
@@ -269,7 +269,7 @@ export function SystemStatusModal() {
             <button
               type="button"
               onClick={() => void refreshHealth()}
-              className="dsf-btn-secondary inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-medium"
+              className="dsf-btn-secondary inline-flex items-center gap-1.5 rounded-[2px] px-4 py-2 text-xs font-medium"
             >
               <RefreshCw className="h-3.5 w-3.5" />
               <span>Re-check</span>
@@ -277,7 +277,7 @@ export function SystemStatusModal() {
             <button
               type="button"
               onClick={() => setSystemStatusOpen(false)}
-              className="dsf-btn-primary rounded-full px-5 py-2 text-xs"
+              className="dsf-btn-primary rounded-[2px] px-5 py-2 text-xs"
             >
               Close
             </button>

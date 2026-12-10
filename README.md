@@ -27,11 +27,19 @@
 7. **Vendor Clarification Email Drafts**: One tab per vendor gathering every `Unclear` and `Missing` cell for that vendor into a structured editable email draft (*Draft, not sent*), gated by a timestamped *Reviewed by Elena Vance* sign-off checkbox before Copy or Open in mail, keeping internal consequences out of the email body.
 8. **Proof Lab (Blind-Test Scorecard & Plant a Trap)** & **References and Proof**: Live SQLite blind-test scorecard (never placeholder numbers) and 4 verified real-pipeline traps, plus the 34-source References and Proof registry.
 
+## Quick Start
+1. Copy `.env.example` to `.env` (leave `GEMINI_API_KEY` blank to run in deterministic offline mode).
+2. Install dependencies (`npm install` — Node.js 22 LTS recommended).
+3. Start the full-stack dev server: `npm run dev` (serves UI & API at `http://localhost:3000`).
+
 ## Commands
 - `npm run dev` — Run Express + Vite dev server on port 3000
 - `npm test` — Run Vitest unit test suite
+- `npm run test:e2e` — Run SQLite & API end-to-end test suite
 - `npm run build` — Build frontend bundle for production
 - `npm run lint` — TypeScript strict type-check (`tsc --noEmit`)
+
+See [CHANGE.md](CHANGE.md) for the latest industrial design system, slideshow, and runtime updates.
 
 ## UI Modernisation (December 2026)
 - Premium public landing page with the pump-datasheet headline, product preview, workflow overview, and Get Started entry points.

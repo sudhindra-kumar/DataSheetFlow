@@ -216,7 +216,7 @@ export function IngestPage() {
             type="button"
             disabled={loadingDemo}
             onClick={() => void handleLoadDemo()}
-            className="dsf-btn-secondary inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-medium disabled:opacity-50"
+            className="dsf-btn-secondary inline-flex items-center gap-1.5 rounded-[2px] px-4 py-2 text-xs font-medium disabled:opacity-50"
           >
             <Play className="h-3.5 w-3.5 text-[var(--accent)]" />
             <span>{loadingDemo ? 'Loading...' : `Load ${project?.tag ?? 'P-101A'} Demo`}</span>
@@ -226,7 +226,7 @@ export function IngestPage() {
             type="button"
             disabled={loadingDemo || confirmBusy}
             onClick={() => setConfirmModal('reset')}
-            className="dsf-btn-secondary inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-medium disabled:opacity-50"
+            className="dsf-btn-secondary inline-flex items-center gap-1.5 rounded-[2px] px-3.5 py-2 text-xs font-medium disabled:opacity-50"
           >
             <RotateCcw className="h-3.5 w-3.5 text-[var(--accent)]" />
             <span>Reset demo project</span>
@@ -237,7 +237,7 @@ export function IngestPage() {
               type="button"
               disabled={confirmBusy}
               onClick={() => setConfirmModal('clear')}
-              className="dsf-btn-secondary inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-medium text-[var(--text-muted)] hover:text-[var(--status-deviating)]"
+              className="dsf-btn-secondary inline-flex items-center gap-1.5 rounded-[2px] px-3.5 py-2 text-xs font-medium text-[var(--text-muted)] hover:text-[var(--status-deviating)]"
             >
               <Trash2 className="h-3.5 w-3.5" />
               <span>Clear</span>
@@ -247,7 +247,7 @@ export function IngestPage() {
           <button
             type="button"
             onClick={() => setActivePage('review')}
-            className="dsf-btn-primary inline-flex items-center gap-1.5 rounded-full px-5 py-2 text-xs"
+            className="dsf-btn-primary inline-flex items-center gap-1.5 rounded-[2px] px-5 py-2 text-xs"
           >
             <span>Next step: Review &amp; Approve</span>
             <ArrowRight className="h-3.5 w-3.5" />
@@ -265,7 +265,7 @@ export function IngestPage() {
             </h3>
             {cachedMode && (
               <span
-                className="inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[11px] font-semibold"
+                className="inline-flex items-center gap-1 rounded-[2px] border px-2.5 py-0.5 text-[11px] font-semibold"
                 style={{
                   color: 'var(--status-unclear)',
                   backgroundColor: 'var(--status-unclear-bg)',
@@ -284,7 +284,7 @@ export function IngestPage() {
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5 shrink-0 text-xs">
-          <label className="inline-flex items-center gap-2 cursor-pointer rounded-full border border-[var(--border)] bg-[var(--surface-subtle)] px-3 py-1.5">
+          <label className="inline-flex items-center gap-2 cursor-pointer rounded-[2px] border border-[var(--border)] bg-[var(--surface-subtle)] px-3 py-1.5">
             <input
               type="checkbox"
               checked={useCachedPreference}
@@ -298,7 +298,7 @@ export function IngestPage() {
             type="button"
             disabled={savingSnapshot || claims.length === 0}
             onClick={() => void handleCreateSnapshot()}
-            className="dsf-btn-secondary inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium disabled:opacity-50"
+            className="dsf-btn-secondary inline-flex items-center gap-1.5 rounded-[2px] px-3.5 py-1.5 text-xs font-medium disabled:opacity-50"
           >
             <Camera className="h-3.5 w-3.5 text-[var(--accent)]" />
             <span>{savingSnapshot ? 'Saving...' : 'Create snapshot'}</span>
@@ -308,7 +308,7 @@ export function IngestPage() {
             <button
               type="button"
               onClick={() => void runLive()}
-              className="dsf-btn-primary inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs"
+              className="dsf-btn-primary inline-flex items-center gap-1.5 rounded-[2px] px-3.5 py-1.5 text-xs"
             >
               <RefreshCw className="h-3.5 w-3.5" />
               <span>Run live</span>
@@ -331,7 +331,7 @@ export function IngestPage() {
               aria-label="Document type"
               value={docKind}
               onChange={(e) => setDocKind(e.target.value as 'pds' | 'vendor_offer' | 'reference')}
-              className="rounded-full border border-[var(--border-strong)] bg-[var(--surface-subtle)] px-3 py-1.5 text-xs text-[var(--text)]"
+              className="rounded-[2px] border border-[var(--border-strong)] bg-[var(--surface-subtle)] px-3 py-1.5 text-xs text-[var(--text)]"
             >
               <option value="pds">Process Data Sheet (PDS)</option>
               <option value="vendor_offer">Vendor Offer</option>
@@ -341,7 +341,7 @@ export function IngestPage() {
               aria-label="Data provenance tier"
               value={dataTier}
               onChange={(e) => setDataTier(e.target.value as DataTierCode)}
-              className="rounded-full border border-[var(--border-strong)] bg-[var(--surface-subtle)] px-3 py-1.5 text-xs text-[var(--text)]"
+              className="rounded-[2px] border border-[var(--border-strong)] bg-[var(--surface-subtle)] px-3 py-1.5 text-xs text-[var(--text)]"
             >
               <option value="A">Tier A · Published original</option>
               <option value="B">Tier B · Modified copy</option>
@@ -351,7 +351,7 @@ export function IngestPage() {
           </div>
         </div>
 
-        <label className="flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-[var(--border-strong)] bg-[var(--surface-subtle)] p-6 text-center cursor-pointer hover:border-[var(--accent)] transition-colors">
+        <label className="flex flex-col items-center justify-center rounded-[2px] border-2 border-dashed border-[var(--border-strong)] bg-[var(--surface-subtle)] p-6 text-center cursor-pointer hover:border-[var(--accent)] transition-colors">
           <Upload className="h-7 w-7 text-[var(--accent)]" />
           <span className="mt-2 text-xs font-semibold text-[var(--text)]">
             {uploading ? 'Parsing file on server...' : 'Choose a PDF, CSV, or XLSX file to parse'}
@@ -375,7 +375,7 @@ export function IngestPage() {
         {uploadAlert && (
           <div
             role={uploadAlert.kind === 'error' ? 'alert' : 'status'}
-            className="flex flex-wrap items-center justify-between gap-3 rounded-xl border px-4 py-3 text-xs"
+            className="flex flex-wrap items-center justify-between gap-3 rounded-[2px] border px-4 py-3 text-xs"
             style={
               uploadAlert.kind === 'error'
                 ? {
@@ -410,7 +410,7 @@ export function IngestPage() {
                 <button
                   type="button"
                   onClick={() => setUploadAlert(null)}
-                  className="dsf-btn-secondary rounded-full px-3 py-1 text-[11px]"
+                  className="dsf-btn-secondary rounded-[2px] px-3 py-1 text-[11px]"
                 >
                   Cancel
                 </button>
@@ -422,7 +422,7 @@ export function IngestPage() {
                       confirmMismatch: uploadAlert.confirmType === 'mismatch',
                     })
                   }
-                  className="dsf-btn-primary rounded-full px-3 py-1 text-[11px]"
+                  className="dsf-btn-primary rounded-[2px] px-3 py-1 text-[11px]"
                 >
                   Proceed anyway
                 </button>
@@ -437,7 +437,7 @@ export function IngestPage() {
             {documents.map((doc) => (
               <div
                 key={doc.id}
-                className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--bg-elevated)] px-3 py-1 text-xs"
+                className="inline-flex items-center gap-2 rounded-[2px] border border-[var(--border)] bg-[var(--bg-elevated)] px-3 py-1 text-xs"
               >
                 {doc.filename.toLowerCase().endsWith('.csv') || doc.filename.toLowerCase().endsWith('.xlsx') ? (
                   <FileSpreadsheet className="h-3.5 w-3.5 text-[var(--accent)]" />
@@ -452,7 +452,7 @@ export function IngestPage() {
                   type="button"
                   onClick={() => void deleteDocument(doc.id)}
                   aria-label={`Remove ${doc.filename}`}
-                  className="rounded-full p-0.5 text-[var(--text-muted)] hover:text-[var(--status-deviating)]"
+                  className="rounded-[2px] p-0.5 text-[var(--text-muted)] hover:text-[var(--status-deviating)]"
                 >
                   <Trash2 className="h-3 w-3" />
                 </button>
@@ -475,7 +475,7 @@ export function IngestPage() {
           </div>
           {cachedMode && (
             <span
-              className="rounded-full border px-2.5 py-0.5 text-[11px] font-semibold"
+              className="rounded-[2px] border px-2.5 py-0.5 text-[11px] font-semibold"
               style={{
                 color: 'var(--status-unclear)',
                 backgroundColor: 'var(--status-unclear-bg)',
@@ -539,7 +539,7 @@ export function IngestPage() {
                         <PlainMdsStatusBadge status={plainStatus} compact />
                         {claim.emptyReasonCode && (
                           <span
-                            className="rounded-full border px-2 py-0.5 font-mono text-[10px] font-semibold"
+                            className="rounded-[2px] border px-2 py-0.5 font-mono text-[10px] font-semibold"
                             style={{
                               color: 'var(--status-unclear)',
                               backgroundColor: 'var(--status-unclear-bg)',
@@ -572,7 +572,7 @@ export function IngestPage() {
                           <button
                             type="button"
                             onClick={(e) => openWhyPopover({ kind: 'claim', claim }, e.currentTarget)}
-                            className="dsf-btn-secondary inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-medium"
+                            className="dsf-btn-secondary inline-flex items-center gap-1 rounded-[2px] px-2.5 py-1 text-[11px] font-medium"
                           >
                             <HelpCircle className="h-3 w-3 text-[var(--accent)]" />
                             <span>Why?</span>
@@ -614,9 +614,9 @@ export function IngestPage() {
           aria-labelledby="ingest-confirm-title"
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
         >
-          <div className="dsf-surface-card w-full max-w-md p-6 space-y-4 shadow-xl">
+          <div className="dsf-surface-card w-full max-w-md p-6 space-y-4">
             <div className="flex items-start gap-3">
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--status-unclear-bg)] text-[var(--status-unclear)]">
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[2px] bg-[var(--status-unclear-bg)] text-[var(--status-unclear)]">
                 <AlertTriangle className="h-5 w-5" />
               </div>
               <div>
@@ -637,7 +637,7 @@ export function IngestPage() {
                 type="button"
                 disabled={confirmBusy}
                 onClick={() => setConfirmModal(null)}
-                className="dsf-btn-secondary rounded-full px-4 py-1.5 text-xs font-medium"
+                className="dsf-btn-secondary rounded-[2px] px-4 py-1.5 text-xs font-medium"
               >
                 Cancel
               </button>
@@ -645,7 +645,7 @@ export function IngestPage() {
                 type="button"
                 disabled={confirmBusy}
                 onClick={() => void handleConfirmAction()}
-                className="dsf-btn-primary rounded-full px-4 py-1.5 text-xs disabled:opacity-50"
+                className="dsf-btn-primary rounded-[2px] px-4 py-1.5 text-xs disabled:opacity-50"
               >
                 {confirmBusy
                   ? 'Working...'

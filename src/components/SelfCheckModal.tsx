@@ -7,7 +7,7 @@ export function SelfCheckModal() {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/65 backdrop-blur-xs p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4"
       role="dialog"
       aria-modal="true"
       aria-label="Deterministic Math and Rules Verification"
@@ -32,7 +32,7 @@ export function SelfCheckModal() {
           </button>
         </div>
 
-        <div className="mt-4 divide-y divide-[var(--border)] rounded-2xl border border-[var(--border)] bg-[var(--surface-subtle)]">
+        <div className="mt-4 divide-y divide-[var(--border)] rounded-[2px] border border-[var(--border)] bg-[var(--surface-subtle)]">
           {selfChecks.assertions.map((a) => (
             <div key={a.id} className="flex items-start justify-between gap-4 p-3.5 text-xs">
               <div className="flex items-start gap-2.5">
@@ -74,7 +74,7 @@ export function SelfCheckModal() {
           <button
             type="button"
             onClick={() => setSelfCheckOpen(false)}
-            className="dsf-btn-primary rounded-full px-5 py-2 text-xs"
+            className="dsf-btn-primary rounded-[2px] px-5 py-2 text-xs"
           >
             Close
           </button>

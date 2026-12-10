@@ -615,7 +615,7 @@ export function ReviewPage() {
     return (
       <div
         role="alert"
-        className="rounded-xl border px-3 py-2 text-[11px] space-y-1.5"
+        className="rounded-[2px] border px-3 py-2 text-[11px] space-y-1.5"
         style={{
           color: 'var(--status-deviating)',
           backgroundColor: 'var(--status-deviating-bg)',
@@ -636,7 +636,7 @@ export function ReviewPage() {
             <button
               type="button"
               onClick={() => void handleReloadLatest(claimId)}
-              className="dsf-btn-secondary inline-flex items-center gap-1 rounded-full px-3 py-1 text-[11px] font-medium"
+              className="dsf-btn-secondary inline-flex items-center gap-1 rounded-[2px] px-3 py-1 text-[11px] font-medium"
             >
               <RefreshCw className="h-3 w-3" />
               <span>Reload latest</span>
@@ -665,7 +665,7 @@ export function ReviewPage() {
             type="button"
             disabled={!approvalReadiness.canApprove || approving}
             onClick={() => void handleApproveMds()}
-            className="dsf-btn-primary inline-flex items-center gap-1.5 rounded-full px-5 py-2.5 text-xs disabled:opacity-45"
+            className="dsf-btn-primary inline-flex items-center gap-1.5 rounded-[2px] px-5 py-2.5 text-xs disabled:opacity-45"
           >
             {approving ? (
               <Loader2 className="h-4 w-4 animate-spin" />
@@ -685,7 +685,7 @@ export function ReviewPage() {
             <button
               type="button"
               onClick={() => setActivePage('evaluate')}
-              className="dsf-btn-secondary inline-flex items-center gap-1.5 rounded-full px-4 py-2.5 text-xs font-medium"
+              className="dsf-btn-secondary inline-flex items-center gap-1.5 rounded-[2px] px-4 py-2.5 text-xs font-medium"
             >
               <span>Next: Evaluate Vendors</span>
               <ArrowRight className="h-3.5 w-3.5" />
@@ -697,7 +697,7 @@ export function ReviewPage() {
       {approveError && (
         <div
           role="alert"
-          className="rounded-xl border px-4 py-2.5 text-xs font-medium"
+          className="rounded-[2px] border px-4 py-2.5 text-xs font-medium"
           style={{
             color: 'var(--status-deviating)',
             backgroundColor: 'var(--status-deviating-bg)',
@@ -735,7 +735,7 @@ export function ReviewPage() {
             type="button"
             disabled={rerunningStale}
             onClick={() => void handleRerunStale()}
-            className="dsf-btn-primary inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs disabled:opacity-50"
+            className="dsf-btn-primary inline-flex items-center gap-1.5 rounded-[2px] px-4 py-2 text-xs disabled:opacity-50"
           >
             <RefreshCw className={`h-3.5 w-3.5 ${rerunningStale ? 'animate-spin' : ''}`} />
             <span>{rerunningStale ? 'Re-evaluating...' : 'Re-evaluate stale items'}</span>
@@ -765,7 +765,7 @@ export function ReviewPage() {
                 onClick={() => setFormulaInfoOpen((v) => !v)}
                 title={APPROVAL_READINESS_FORMULA_TOOLTIP}
                 aria-label="How Approval Readiness is calculated"
-                className="inline-flex items-center gap-1 rounded-full p-1 text-[var(--text-muted)] hover:bg-[var(--surface-subtle)] hover:text-[var(--text)]"
+                className="inline-flex items-center gap-1 rounded-[2px] p-1 text-[var(--text-muted)] hover:bg-[var(--surface-subtle)] hover:text-[var(--text)]"
               >
                 <Info className="h-3.5 w-3.5" />
               </button>
@@ -779,7 +779,7 @@ export function ReviewPage() {
 
           {approval.approved ? (
             <span
-              className="inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[11px] font-semibold"
+              className="inline-flex items-center gap-1 rounded-[2px] border px-2.5 py-1 text-[11px] font-semibold"
               style={{
                 color: 'var(--status-compliant)',
                 backgroundColor: 'var(--status-compliant-bg)',
@@ -804,9 +804,9 @@ export function ReviewPage() {
         </div>
 
         {/* Readiness Progress Bar */}
-        <div className="h-2 w-full rounded-full bg-[var(--surface-subtle)] border border-[var(--border)] overflow-hidden">
+        <div className="h-2 w-full rounded-[2px] bg-[var(--surface-subtle)] border border-[var(--border)] overflow-hidden">
           <div
-            className="h-full rounded-full transition-all duration-300"
+            className="h-full rounded-[2px] transition-all duration-300"
             style={{
               width: `${approvalReadiness.readiness ?? 0}%`,
               backgroundColor:
@@ -816,7 +816,7 @@ export function ReviewPage() {
         </div>
 
         {formulaInfoOpen && (
-          <div className="rounded-xl border border-[var(--border)] bg-[var(--surface-subtle)] px-3 py-2 text-[11px] text-[var(--text-muted)]">
+          <div className="rounded-[2px] border border-[var(--border)] bg-[var(--surface-subtle)] px-3 py-2 text-[11px] text-[var(--text-muted)]">
             {APPROVAL_READINESS_FORMULA_TOOLTIP}
           </div>
         )}
@@ -828,7 +828,7 @@ export function ReviewPage() {
                 key={`${b.claimId}-${i}`}
                 type="button"
                 onClick={() => b.claimId && jumpToClaim(b.claimId)}
-                className="inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-medium hover:opacity-90"
+                className="inline-flex items-center gap-1.5 rounded-[2px] border px-3 py-1 text-[11px] font-medium hover:opacity-90"
                 style={{
                   color: 'var(--status-unclear)',
                   backgroundColor: 'var(--status-unclear-bg)',
@@ -854,7 +854,7 @@ export function ReviewPage() {
               <button
                 type="button"
                 onClick={() => setActivePage('ingest')}
-                className="dsf-btn-primary rounded-full px-4 py-2 text-xs"
+                className="dsf-btn-primary rounded-[2px] px-4 py-2 text-xs"
               >
                 Go to Step 1: Ingest
               </button>
@@ -940,7 +940,7 @@ export function ReviewPage() {
                         <PlainMdsStatusBadge status={plainStatus} compact />
                         {status === 'saved' && (
                           <span
-                            className="inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-semibold"
+                            className="inline-flex items-center gap-1 rounded-[2px] border px-2 py-0.5 text-[10px] font-semibold"
                             style={{
                               color: 'var(--status-compliant)',
                               backgroundColor: 'var(--status-compliant-bg)',
@@ -953,7 +953,7 @@ export function ReviewPage() {
                         )}
                         {claim.emptyReasonCode && (
                           <span
-                            className="rounded-full border px-2 py-0.5 font-mono text-[10px] font-semibold"
+                            className="rounded-[2px] border px-2 py-0.5 font-mono text-[10px] font-semibold"
                             style={{
                               color: 'var(--status-unclear)',
                               backgroundColor: 'var(--status-unclear-bg)',
@@ -978,13 +978,13 @@ export function ReviewPage() {
                             e.stopPropagation();
                             openWhyPopover({ kind: 'claim', claim }, e.currentTarget);
                           }}
-                          className="rounded-xl border border-[var(--border-strong)] bg-[var(--surface-subtle)] px-3 py-1 font-mono text-xs font-semibold text-[var(--text)] hover:border-[var(--accent)] hover:bg-[var(--accent-soft)] transition-colors"
+                          className="rounded-[2px] border border-[var(--border-strong)] bg-[var(--surface-subtle)] px-3 py-1 font-mono text-xs font-semibold text-[var(--text)] hover:border-[var(--accent)] hover:bg-[var(--accent-soft)] transition-colors"
                           title="Click to inspect Why this value?"
                         >
                           {claim.normalizedValue ?? claim.value} {claim.normalizedUnit || claim.unit}
                         </button>
                       ) : (
-                        <span className="rounded-xl border border-dashed border-[var(--border-strong)] px-3 py-1 font-mono text-xs text-[var(--text-muted)]">
+                        <span className="rounded-[2px] border border-dashed border-[var(--border-strong)] px-3 py-1 font-mono text-xs text-[var(--text-muted)]">
                           Empty
                         </span>
                       )}
@@ -1049,7 +1049,7 @@ export function ReviewPage() {
 
                   {/* Empty / Abstained Reason Label */}
                   {claim.emptyReasonText && (
-                    <div className="rounded-xl border border-[var(--border)] bg-[var(--surface-subtle)] px-3 py-2 text-xs text-[var(--text)]">
+                    <div className="rounded-[2px] border border-[var(--border)] bg-[var(--surface-subtle)] px-3 py-2 text-xs text-[var(--text)]">
                       {claim.emptyReasonText}
                     </div>
                   )}
@@ -1058,7 +1058,7 @@ export function ReviewPage() {
                   {claim.consequence && (
                     <div
                       title={CONSEQUENCE_TOOLTIP_NOTE}
-                      className="rounded-xl border px-3 py-2 text-xs"
+                      className="rounded-[2px] border px-3 py-2 text-xs"
                       style={{
                         color: 'var(--text)',
                         backgroundColor: 'var(--status-unclear-bg)',
@@ -1076,7 +1076,7 @@ export function ReviewPage() {
                   {suggestion && showConflictResolver && (
                     <div
                       onClick={(e) => e.stopPropagation()}
-                      className="rounded-xl border border-[var(--accent)]/40 bg-[var(--accent-soft)] p-3 text-xs space-y-2"
+                      className="rounded-[2px] border border-[var(--accent)]/40 bg-[var(--accent-soft)] p-3 text-xs space-y-2"
                     >
                       <div className="flex items-start gap-2">
                         <Brain className="h-4 w-4 text-[var(--accent)] shrink-0 mt-0.5" />
@@ -1112,7 +1112,7 @@ export function ReviewPage() {
                               setCardErrors((prev) => ({ ...prev, [claim.id]: null }));
                               resetClickId(claim.id);
                             }}
-                            className="dsf-btn-primary rounded-full px-3.5 py-1 text-[11px]"
+                            className="dsf-btn-primary rounded-[2px] px-3.5 py-1 text-[11px]"
                           >
                             Yes — pre-fill ({suggestion.resolvedValueDisplay})
                           </button>
@@ -1121,7 +1121,7 @@ export function ReviewPage() {
                             onClick={() =>
                               setDismissedSuggestions((prev) => new Set(prev).add(claim.id))
                             }
-                            className="dsf-btn-secondary rounded-full px-3.5 py-1 text-[11px]"
+                            className="dsf-btn-secondary rounded-[2px] px-3.5 py-1 text-[11px]"
                           >
                             No — decide separately
                           </button>
@@ -1149,7 +1149,7 @@ export function ReviewPage() {
                   {showConflictResolvedSummary && selectedConflictObj && (
                     <div
                       onClick={(e) => e.stopPropagation()}
-                      className="rounded-xl border px-3 py-2.5 text-xs flex flex-wrap items-center justify-between gap-2"
+                      className="rounded-[2px] border px-3 py-2.5 text-xs flex flex-wrap items-center justify-between gap-2"
                       style={{
                         backgroundColor: 'var(--status-compliant-bg)',
                         borderColor: 'var(--status-compliant-border)',
@@ -1175,7 +1175,7 @@ export function ReviewPage() {
                       <button
                         type="button"
                         onClick={() => reopenDecisionCard(claim)}
-                        className="dsf-btn-secondary rounded-full px-3 py-1 text-[11px] font-medium shrink-0"
+                        className="dsf-btn-secondary rounded-[2px] px-3 py-1 text-[11px] font-medium shrink-0"
                       >
                         Change decision
                       </button>
@@ -1186,7 +1186,7 @@ export function ReviewPage() {
                   {showGenericResolvedSummary && (
                     <div
                       onClick={(e) => e.stopPropagation()}
-                      className="rounded-xl border px-3 py-2.5 text-xs flex flex-wrap items-center justify-between gap-2"
+                      className="rounded-[2px] border px-3 py-2.5 text-xs flex flex-wrap items-center justify-between gap-2"
                       style={{
                         backgroundColor: 'var(--status-compliant-bg)',
                         borderColor: 'var(--status-compliant-border)',
@@ -1210,7 +1210,7 @@ export function ReviewPage() {
                       <button
                         type="button"
                         onClick={() => reopenDecisionCard(claim)}
-                        className="dsf-btn-secondary rounded-full px-3 py-1 text-[11px] font-medium shrink-0"
+                        className="dsf-btn-secondary rounded-[2px] px-3 py-1 text-[11px] font-medium shrink-0"
                       >
                         Change decision
                       </button>
@@ -1221,7 +1221,7 @@ export function ReviewPage() {
                   {showConflictResolver && claim.conflictOptions && (
                     <div
                       onClick={(e) => e.stopPropagation()}
-                      className="rounded-xl border border-[var(--border-strong)] bg-[var(--surface-subtle)] p-3 space-y-2.5 text-xs"
+                      className="rounded-[2px] border border-[var(--border-strong)] bg-[var(--surface-subtle)] p-3 space-y-2.5 text-xs"
                     >
                       <div className="flex items-center justify-between gap-2">
                         <div className="font-semibold text-[var(--text)]">
@@ -1260,7 +1260,7 @@ export function ReviewPage() {
                                 setCardErrors((prev) => ({ ...prev, [claim.id]: null }));
                                 resetClickId(claim.id);
                               }}
-                              className={`rounded-xl border p-2.5 text-left transition-colors ${
+                              className={`rounded-[2px] border p-2.5 text-left transition-colors ${
                                 active
                                   ? 'border-[var(--accent)] bg-[var(--accent-soft)]'
                                   : 'border-[var(--border)] bg-[var(--bg-elevated)] hover:border-[var(--border-strong)]'
@@ -1299,7 +1299,7 @@ export function ReviewPage() {
                             setCardErrors((prev) => ({ ...prev, [claim.id]: null }));
                             resetClickId(claim.id);
                           }}
-                          className="sm:col-span-4 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-2.5 py-1.5 text-xs text-[var(--text)] focus:border-[var(--accent)] focus:outline-none"
+                          className="sm:col-span-4 rounded-[2px] border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-2.5 py-1.5 text-xs text-[var(--text)] focus:border-[var(--accent)] focus:outline-none"
                         >
                           {REASON_CATEGORIES.map((cat) => (
                             <option key={cat} value={cat}>
@@ -1322,14 +1322,14 @@ export function ReviewPage() {
                           }}
                           placeholder="e.g., Footnote gives the upset condition, so it governs"
                           aria-label={`Reason for resolving ${claim.label}`}
-                          className="sm:col-span-5 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-3 py-1.5 text-xs text-[var(--text)] focus:border-[var(--accent)] focus:outline-none"
+                          className="sm:col-span-5 rounded-[2px] border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-3 py-1.5 text-xs text-[var(--text)] focus:border-[var(--accent)] focus:outline-none"
                         />
 
                         <button
                           type="button"
                           disabled={isCardSaving}
                           onClick={() => void handleResolveConflict(claim)}
-                          className="sm:col-span-3 dsf-btn-primary inline-flex items-center justify-center gap-1.5 rounded-full px-4 py-1.5 text-xs disabled:opacity-50"
+                          className="sm:col-span-3 dsf-btn-primary inline-flex items-center justify-center gap-1.5 rounded-[2px] px-4 py-1.5 text-xs disabled:opacity-50"
                         >
                           {isCardSaving && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
                           <span>{isCardSaving ? 'Saving...' : 'Confirm choice'}</span>
@@ -1362,7 +1362,7 @@ export function ReviewPage() {
                   {showAbstainedResolver && !isEditing && (
                     <div
                       onClick={(e) => e.stopPropagation()}
-                      className="rounded-xl border border-[var(--border-strong)] bg-[var(--surface-subtle)] p-3 space-y-2.5 text-xs"
+                      className="rounded-[2px] border border-[var(--border-strong)] bg-[var(--surface-subtle)] p-3 space-y-2.5 text-xs"
                     >
                       <div className="flex items-center justify-between gap-2">
                         <div className="font-semibold text-[var(--text)]">
@@ -1400,7 +1400,7 @@ export function ReviewPage() {
                                 setCardErrors((prev) => ({ ...prev, [claim.id]: null }));
                                 resetClickId(claim.id);
                               }}
-                              className={`rounded-full border px-3 py-1 font-mono text-[11px] font-semibold transition-colors ${
+                              className={`rounded-[2px] border px-3 py-1 font-mono text-[11px] font-semibold transition-colors ${
                                 abstainValues[claim.id] === cand
                                   ? 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]'
                                   : 'border-[var(--border)] bg-[var(--bg-elevated)] text-[var(--text)] hover:border-[var(--accent)]'
@@ -1430,7 +1430,7 @@ export function ReviewPage() {
                           }}
                           placeholder="Chosen value"
                           aria-label={`Chosen value for ${claim.label}`}
-                          className="sm:col-span-3 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-3 py-1.5 font-mono text-xs text-[var(--text)]"
+                          className="sm:col-span-3 rounded-[2px] border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-3 py-1.5 font-mono text-xs text-[var(--text)]"
                         />
 
                         <select
@@ -1445,7 +1445,7 @@ export function ReviewPage() {
                             setCardErrors((prev) => ({ ...prev, [claim.id]: null }));
                             resetClickId(claim.id);
                           }}
-                          className="sm:col-span-3 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-2.5 py-1.5 text-xs text-[var(--text)]"
+                          className="sm:col-span-3 rounded-[2px] border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-2.5 py-1.5 text-xs text-[var(--text)]"
                         >
                           {REASON_CATEGORIES.map((cat) => (
                             <option key={cat} value={cat}>
@@ -1465,14 +1465,14 @@ export function ReviewPage() {
                           }}
                           placeholder="e.g., Lab report confirms 3.2 cP at operating temperature"
                           aria-label={`Reason for resolving ${claim.label}`}
-                          className="sm:col-span-4 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-3 py-1.5 text-xs text-[var(--text)]"
+                          className="sm:col-span-4 rounded-[2px] border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-3 py-1.5 text-xs text-[var(--text)]"
                         />
 
                         <button
                           type="button"
                           disabled={isCardSaving}
                           onClick={() => void handleResolveAbstained(claim)}
-                          className="sm:col-span-2 dsf-btn-primary inline-flex items-center justify-center gap-1 rounded-full px-3 py-1.5 text-xs disabled:opacity-50"
+                          className="sm:col-span-2 dsf-btn-primary inline-flex items-center justify-center gap-1 rounded-[2px] px-3 py-1.5 text-xs disabled:opacity-50"
                         >
                           {isCardSaving && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
                           <span>{isCardSaving ? 'Saving...' : 'Confirm'}</span>
@@ -1504,7 +1504,7 @@ export function ReviewPage() {
                   {showSealFlushResolver && (
                     <div
                       onClick={(e) => e.stopPropagation()}
-                      className="rounded-xl border border-[var(--border-strong)] bg-[var(--surface-subtle)] p-3 space-y-2.5 text-xs"
+                      className="rounded-[2px] border border-[var(--border-strong)] bg-[var(--surface-subtle)] p-3 space-y-2.5 text-xs"
                     >
                       <div className="flex items-center justify-between gap-2">
                         <div className="font-semibold text-[var(--text)]">
@@ -1538,7 +1538,7 @@ export function ReviewPage() {
                               setCardErrors((prev) => ({ ...prev, [claim.id]: null }));
                               resetClickId(claim.id);
                             }}
-                            className={`rounded-full border px-3 py-1 text-[11px] font-medium ${
+                            className={`rounded-[2px] border px-3 py-1 text-[11px] font-medium ${
                               sealPlanChoice === plan
                                 ? 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)] font-semibold'
                                 : 'border-[var(--border)] bg-[var(--bg-elevated)] text-[var(--text-muted)]'
@@ -1559,7 +1559,7 @@ export function ReviewPage() {
                             setCardErrors((prev) => ({ ...prev, [claim.id]: null }));
                             resetClickId(claim.id);
                           }}
-                          className="sm:col-span-4 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-2.5 py-1.5 text-xs text-[var(--text)]"
+                          className="sm:col-span-4 rounded-[2px] border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-2.5 py-1.5 text-xs text-[var(--text)]"
                         >
                           {REASON_CATEGORIES.map((cat) => (
                             <option key={cat} value={cat}>
@@ -1579,14 +1579,14 @@ export function ReviewPage() {
                           }}
                           placeholder="Reason for flush plan (min. 10 chars, 3 words)"
                           aria-label="Reason for Seal Flush Plan"
-                          className="sm:col-span-5 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-3 py-1.5 text-xs text-[var(--text)]"
+                          className="sm:col-span-5 rounded-[2px] border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-3 py-1.5 text-xs text-[var(--text)]"
                         />
 
                         <button
                           type="button"
                           disabled={isCardSaving}
                           onClick={() => void handleSelectSealFlush(claim)}
-                          className="sm:col-span-3 dsf-btn-primary inline-flex items-center justify-center gap-1.5 rounded-full px-4 py-1.5 text-xs disabled:opacity-50"
+                          className="sm:col-span-3 dsf-btn-primary inline-flex items-center justify-center gap-1.5 rounded-[2px] px-4 py-1.5 text-xs disabled:opacity-50"
                         >
                           {isCardSaving && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
                           <span>{isCardSaving ? 'Saving...' : `Apply ${sealPlanChoice}`}</span>
@@ -1616,7 +1616,7 @@ export function ReviewPage() {
                   {isEditing && (
                     <div
                       onClick={(e) => e.stopPropagation()}
-                      className="rounded-xl border border-[var(--accent)]/40 bg-[var(--surface-subtle)] p-3 space-y-2.5 text-xs"
+                      className="rounded-[2px] border border-[var(--accent)]/40 bg-[var(--surface-subtle)] p-3 space-y-2.5 text-xs"
                     >
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                         <div>
@@ -1632,7 +1632,7 @@ export function ReviewPage() {
                               setCardErrors((prev) => ({ ...prev, [claim.id]: null }));
                               resetClickId(claim.id);
                             }}
-                            className="w-full rounded-xl border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-3 py-1.5 font-mono text-xs text-[var(--text)]"
+                            className="w-full rounded-[2px] border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-3 py-1.5 font-mono text-xs text-[var(--text)]"
                           />
                         </div>
                         <div>
@@ -1649,7 +1649,7 @@ export function ReviewPage() {
                               resetClickId(claim.id);
                             }}
                             placeholder={paramDef.allowedUnits.join(', ') || 'unit'}
-                            className="w-full rounded-xl border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-3 py-1.5 font-mono text-xs text-[var(--text)]"
+                            className="w-full rounded-[2px] border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-3 py-1.5 font-mono text-xs text-[var(--text)]"
                           />
                         </div>
                       </div>
@@ -1667,7 +1667,7 @@ export function ReviewPage() {
                               setCardErrors((prev) => ({ ...prev, [claim.id]: null }));
                               resetClickId(claim.id);
                             }}
-                            className="w-full rounded-xl border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-2.5 py-1.5 text-xs text-[var(--text)]"
+                            className="w-full rounded-[2px] border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-2.5 py-1.5 text-xs text-[var(--text)]"
                           >
                             {REASON_CATEGORIES.map((cat) => (
                               <option key={cat} value={cat}>
@@ -1690,7 +1690,7 @@ export function ReviewPage() {
                               resetClickId(claim.id);
                             }}
                             placeholder="At least 10 characters and 3 words"
-                            className="w-full rounded-xl border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-3 py-1.5 text-xs text-[var(--text)]"
+                            className="w-full rounded-[2px] border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-3 py-1.5 text-xs text-[var(--text)]"
                           />
                         </div>
                       </div>
@@ -1729,7 +1729,7 @@ export function ReviewPage() {
                                 type="button"
                                 disabled={isCardSaving}
                                 onClick={() => void handleMarkWaiver(claim, 'na')}
-                                className="dsf-btn-secondary rounded-full px-3 py-1 text-[11px] disabled:opacity-50"
+                                className="dsf-btn-secondary rounded-[2px] px-3 py-1 text-[11px] disabled:opacity-50"
                               >
                                 Mark N/A
                               </button>
@@ -1737,7 +1737,7 @@ export function ReviewPage() {
                                 type="button"
                                 disabled={isCardSaving}
                                 onClick={() => void handleMarkWaiver(claim, 'open')}
-                                className="dsf-btn-secondary rounded-full px-3 py-1 text-[11px] disabled:opacity-50"
+                                className="dsf-btn-secondary rounded-[2px] px-3 py-1 text-[11px] disabled:opacity-50"
                               >
                                 Mark Open Item
                               </button>
@@ -1749,7 +1749,7 @@ export function ReviewPage() {
                             type="button"
                             disabled={isCardSaving}
                             onClick={() => setEditingClaimId(null)}
-                            className="dsf-btn-secondary rounded-full px-3 py-1 text-[11px]"
+                            className="dsf-btn-secondary rounded-[2px] px-3 py-1 text-[11px]"
                           >
                             Cancel
                           </button>
@@ -1757,7 +1757,7 @@ export function ReviewPage() {
                             type="button"
                             disabled={isCardSaving}
                             onClick={() => void handleSaveEdit(claim)}
-                            className="dsf-btn-primary inline-flex items-center gap-1.5 rounded-full px-4 py-1 text-[11px] disabled:opacity-50"
+                            className="dsf-btn-primary inline-flex items-center gap-1.5 rounded-[2px] px-4 py-1 text-[11px] disabled:opacity-50"
                           >
                             {isCardSaving && <Loader2 className="h-3 w-3 animate-spin" />}
                             <span>{isCardSaving ? 'Saving...' : 'Save override'}</span>
@@ -1808,7 +1808,7 @@ export function ReviewPage() {
                           </span>
                           <span className="font-semibold text-[var(--text)]">{r.name}</span>
                           <span
-                            className="ml-2 rounded-full border px-2 py-0.5 text-[10px] font-semibold"
+                            className="ml-2 rounded-[2px] border px-2 py-0.5 text-[10px] font-semibold"
                             style={
                               r.clauseVerified
                                 ? {

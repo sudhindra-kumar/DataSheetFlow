@@ -40,8 +40,7 @@ export function DashboardPage() {
       if (c.state === 'stale') stale++;
     }
 
-    const stepsDone =
-      claims.length === 0 ? 0 : approval.approved ? 2 : 1;
+    const stepsDone = claims.length === 0 ? 0 : approval.approved ? 2 : 1;
 
     return {
       ready: approvalReadiness.resolved,
@@ -73,14 +72,18 @@ export function DashboardPage() {
   const readinessPct = approvalReadiness.readiness;
 
   return (
-    <div className="space-y-6">
-      {/* Header + 1 Primary Next Step CTA */}
-      <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+    <div className="space-y-5">
+      {/* Header + Primary Next Step CTA */}
+      <div className="flex flex-col gap-3 border-b border-[var(--border)] pb-5 sm:flex-row sm:items-end sm:justify-between">
         <div>
+          <div className="mb-2 inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--text-muted)]">
+            <span className="h-1.5 w-1.5 bg-[var(--accent)]" aria-hidden="true" />
+            <span>01 // Active Engineering Workspace</span>
+          </div>
           <h2 className="font-serif-editorial text-4xl sm:text-5xl text-[var(--text)]">
             Welcome back, <em>{firstName}.</em>
           </h2>
-          <p className="mt-2 text-sm text-[var(--text-muted)]">
+          <p className="mt-2 max-w-[65ch] text-sm text-[var(--text-muted)]">
             {project
               ? `${project.title} — ${project.clientName}`
               : projectType === 'pump'
@@ -98,7 +101,7 @@ export function DashboardPage() {
                 void loadDemoPackage();
                 setActivePage('ingest');
               }}
-              className="dsf-btn-secondary inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-xs font-medium"
+              className="dsf-btn-secondary inline-flex items-center gap-2 px-4 py-2.5 text-xs"
             >
               <Play className="h-3.5 w-3.5 text-[var(--accent)]" />
               <span>Load demo package</span>
@@ -107,7 +110,7 @@ export function DashboardPage() {
           <button
             type="button"
             onClick={handleNextStep}
-            className="dsf-btn-primary inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs whitespace-nowrap"
+            className="dsf-btn-primary inline-flex items-center gap-2 px-5 py-2.5 text-xs whitespace-nowrap"
           >
             <span>{nextStepLabel}</span>
             <ArrowRight className="h-3.5 w-3.5" />
@@ -115,10 +118,10 @@ export function DashboardPage() {
         </div>
       </div>
 
-      {/* 3 Big Numbers + 1 Progress Bar */}
-      <div className="dsf-surface-card p-6 space-y-6">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="text-xs font-semibold text-[var(--text)]">
+      {/* 3 Telemetry Metrics + 1 Readiness Bar */}
+      <div className="dsf-surface-card p-5 space-y-5">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border)] pb-4">
+          <div className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--text)]">
             Datasheet Overview
           </div>
           <PlainMdsStatusBadge
@@ -127,41 +130,47 @@ export function DashboardPage() {
           />
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface-subtle)] p-5">
-            <div className="text-xs font-medium text-[var(--text-muted)]">Ready</div>
+        <div className="grid grid-cols-1 border border-[var(--border)] sm:grid-cols-3">
+          <div className="bg-[var(--surface-subtle)] p-5">
+            <div className="font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--text-muted)]">
+              Ready Claims
+            </div>
             <div
-              className="mt-1.5 font-serif-stat text-5xl tabular-nums"
+              className="mt-2 font-serif-stat text-4xl sm:text-5xl tabular-nums"
               style={{ color: 'var(--status-compliant)' }}
             >
               {summaryCounts.ready}
             </div>
           </div>
 
-          <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface-subtle)] p-5">
-            <div className="text-xs font-medium text-[var(--text-muted)]">Needs attention</div>
+          <div className="border-t border-[var(--border)] bg-[var(--surface-subtle)] p-5 sm:border-l sm:border-t-0">
+            <div className="font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--text-muted)]">
+              Needs Attention
+            </div>
             <div
-              className="mt-1.5 font-serif-stat text-5xl tabular-nums"
+              className="mt-2 font-serif-stat text-4xl sm:text-5xl tabular-nums"
               style={{ color: summaryCounts.attention > 0 ? 'var(--status-unclear)' : 'var(--text)' }}
             >
               {summaryCounts.attention}
             </div>
           </div>
 
-          <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface-subtle)] p-5">
-            <div className="text-xs font-medium text-[var(--text-muted)]">Steps done</div>
-            <div className="mt-1.5 font-serif-stat text-5xl tabular-nums text-[var(--accent)]">
+          <div className="border-t border-[var(--border)] bg-[var(--surface-subtle)] p-5 sm:border-l sm:border-t-0">
+            <div className="font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--text-muted)]">
+              Steps Complete
+            </div>
+            <div className="mt-2 font-serif-stat text-4xl sm:text-5xl tabular-nums text-[var(--accent)]">
               {summaryCounts.stepsDone}/4
             </div>
           </div>
         </div>
 
-        {/* 1 Progress Bar */}
+        {/* Readiness Progress Bar */}
         <div className="space-y-2">
           <div className="flex items-center justify-between text-xs">
             <span className="font-medium text-[var(--text)]">
               Datasheet readiness{' '}
-              <span className="font-normal text-[var(--text-muted)]">
+              <span className="font-mono text-[11px] font-normal text-[var(--text-muted)] tabular-nums">
                 ({summaryCounts.ready} of {summaryCounts.required} required items resolved)
               </span>
             </span>
@@ -169,9 +178,9 @@ export function DashboardPage() {
               {readinessPct === null ? 'No items yet' : `${readinessPct}%`}
             </span>
           </div>
-          <div className="h-2.5 w-full rounded-full bg-[var(--surface-subtle)] border border-[var(--border)] overflow-hidden">
+          <div className="h-2 w-full overflow-hidden border border-[var(--border)] bg-[var(--surface-subtle)]">
             <div
-              className="h-full rounded-full transition-all duration-300"
+              className="h-full transition-all duration-300"
               style={{
                 width: `${readinessPct ?? 0}%`,
                 backgroundColor:
@@ -182,11 +191,13 @@ export function DashboardPage() {
         </div>
       </div>
 
-      {/* Short Plain-English Recent Activity */}
+      {/* Recent Activity Log */}
       <section className="dsf-surface-card p-6 space-y-3">
-        <div className="flex items-center justify-between">
-          <h3 className="text-sm font-semibold text-[var(--text)]">Recent activity</h3>
-          <span className="text-xs text-[var(--text-muted)]">
+        <div className="flex items-center justify-between border-b border-[var(--border)] pb-3">
+          <h3 className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--text)]">
+            Recent Decision Activity
+          </h3>
+          <span className="font-mono text-[11px] text-[var(--text-muted)] tabular-nums">
             {auditTrail.length} recorded {auditTrail.length === 1 ? 'event' : 'events'}
           </span>
         </div>
@@ -196,14 +207,14 @@ export function DashboardPage() {
             .slice(-5)
             .reverse()
             .map((entry) => (
-              <div key={entry.id} className="py-3 flex items-start justify-between gap-4 text-xs">
+              <div key={entry.id} className="flex items-start justify-between gap-4 py-3 text-xs">
                 <div>
                   <div className="font-medium text-[var(--text)]">{entry.summary}</div>
-                  <div className="mt-0.5 text-[11px] text-[var(--text-muted)]">
+                  <div className="mt-0.5 font-mono text-[11px] text-[var(--text-muted)]">
                     {entry.actor} · {entry.sourceRef}
                   </div>
                 </div>
-                <span className="shrink-0 font-mono text-[11px] text-[var(--text-muted)]">
+                <span className="shrink-0 font-mono text-[11px] text-[var(--text-muted)] tabular-nums">
                   {new Date(entry.timestamp).toLocaleTimeString([], {
                     hour: '2-digit',
                     minute: '2-digit',
@@ -219,12 +230,12 @@ export function DashboardPage() {
         </div>
       </section>
 
-      {/* More details collapsible toggle (flag breakdown, 4-step list, math checks) */}
+      {/* More Details Collapsible Toggle */}
       <div className="dsf-surface-card overflow-hidden">
         <button
           type="button"
           onClick={() => setDetailsOpen((v) => !v)}
-          className="flex w-full items-center justify-between px-6 py-4 text-left text-xs font-semibold text-[var(--text)] hover:bg-[var(--surface-subtle)]/60 transition-colors"
+          className="flex w-full items-center justify-between px-6 py-4 text-left font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--text)] transition-colors hover:bg-[var(--surface-subtle)]"
         >
           <span>More details (flag breakdown, 4-step workflow, math checks)</span>
           {detailsOpen ? (
@@ -235,35 +246,43 @@ export function DashboardPage() {
         </button>
 
         {detailsOpen && (
-          <div className="border-t border-[var(--border)] p-6 space-y-6">
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
-              <div className="rounded-xl border border-[var(--border)] bg-[var(--surface-subtle)] p-3.5">
-                <div className="text-[var(--text-muted)]">Empty fields</div>
-                <div className="mt-1 font-mono text-2xl font-semibold text-[var(--text)]">
+          <div className="space-y-6 border-t border-[var(--border)] p-6">
+            <div className="grid grid-cols-2 gap-3 text-xs sm:grid-cols-4">
+              <div className="rounded-[2px] border border-[var(--border)] bg-[var(--surface-subtle)] p-3.5">
+                <div className="font-mono text-[10px] uppercase tracking-[0.1em] text-[var(--text-muted)]">
+                  Empty fields
+                </div>
+                <div className="mt-1 font-mono text-2xl font-semibold text-[var(--text)] tabular-nums">
                   {summaryCounts.missing}
                 </div>
               </div>
-              <div className="rounded-xl border border-[var(--border)] bg-[var(--surface-subtle)] p-3.5">
-                <div className="text-[var(--text-muted)]">Conflicts</div>
-                <div className="mt-1 font-mono text-2xl font-semibold text-[var(--status-deviating)]">
+              <div className="rounded-[2px] border border-[var(--border)] bg-[var(--surface-subtle)] p-3.5">
+                <div className="font-mono text-[10px] uppercase tracking-[0.1em] text-[var(--text-muted)]">
+                  Conflicts
+                </div>
+                <div className="mt-1 font-mono text-2xl font-semibold text-[var(--status-deviating)] tabular-nums">
                   {summaryCounts.conflicts}
                 </div>
               </div>
-              <div className="rounded-xl border border-[var(--border)] bg-[var(--surface-subtle)] p-3.5">
-                <div className="text-[var(--text-muted)]">Needs decision</div>
-                <div className="mt-1 font-mono text-2xl font-semibold text-[var(--status-unclear)]">
+              <div className="rounded-[2px] border border-[var(--border)] bg-[var(--surface-subtle)] p-3.5">
+                <div className="font-mono text-[10px] uppercase tracking-[0.1em] text-[var(--text-muted)]">
+                  Needs decision
+                </div>
+                <div className="mt-1 font-mono text-2xl font-semibold text-[var(--status-unclear)] tabular-nums">
                   {summaryCounts.abstained}
                 </div>
               </div>
-              <div className="rounded-xl border border-[var(--border)] bg-[var(--surface-subtle)] p-3.5">
-                <div className="text-[var(--text-muted)]">Stale after edit</div>
-                <div className="mt-1 font-mono text-2xl font-semibold text-[var(--status-stale)]">
+              <div className="rounded-[2px] border border-[var(--border)] bg-[var(--surface-subtle)] p-3.5">
+                <div className="font-mono text-[10px] uppercase tracking-[0.1em] text-[var(--text-muted)]">
+                  Stale after edit
+                </div>
+                <div className="mt-1 font-mono text-2xl font-semibold text-[var(--status-stale)] tabular-nums">
                   {summaryCounts.stale}
                 </div>
               </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <div className="grid grid-cols-1 gap-3 text-xs sm:grid-cols-2">
               {[
                 { title: '1. Ingest & Normalize', page: 'ingest' as const, status: 'ready' as const },
                 {
@@ -286,7 +305,7 @@ export function DashboardPage() {
                   key={s.title}
                   type="button"
                   onClick={() => setActivePage(s.page)}
-                  className="flex items-center justify-between rounded-xl border border-[var(--border)] bg-[var(--surface-subtle)] px-4 py-3 text-left hover:border-[var(--accent)]"
+                  className="flex items-center justify-between rounded-[2px] border border-[var(--border)] bg-[var(--surface-subtle)] px-4 py-3 text-left transition-colors hover:border-[var(--accent)]"
                 >
                   <span className="font-semibold text-[var(--text)]">{s.title}</span>
                   <PlainMdsStatusBadge status={s.status} compact />
@@ -294,14 +313,14 @@ export function DashboardPage() {
               ))}
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[var(--border)] text-xs">
-              <div className="text-[var(--text-muted)]">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border)] pt-3 text-xs">
+              <div className="font-mono text-[11px] text-[var(--text-muted)]">
                 Readers: <strong className="text-[var(--text)]">{aiMode}</strong>
               </div>
               <button
                 type="button"
                 onClick={() => setSelfCheckOpen(true)}
-                className="dsf-btn-secondary inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium"
+                className="dsf-btn-secondary inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs"
               >
                 <ShieldCheck className="h-3.5 w-3.5" style={{ color: 'var(--status-compliant)' }} />
                 <span>

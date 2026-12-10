@@ -29,7 +29,7 @@ export function JargonTooltip({ term, inlineLabel }: JargonTooltipProps) {
       {open && (
         <span
           role="tooltip"
-          className="dsf-surface-strong absolute bottom-full left-1/2 z-50 mb-2 w-64 -translate-x-1/2 p-3 text-left text-xs font-normal leading-relaxed text-[var(--text)] shadow-xl"
+          className="dsf-surface-strong absolute bottom-full left-1/2 z-50 mb-2 w-64 -translate-x-1/2 p-3 text-left text-xs font-normal leading-relaxed text-[var(--text)]"
         >
           <span className="block font-semibold text-[var(--accent)]">
             {entry.term} — {entry.fullName}

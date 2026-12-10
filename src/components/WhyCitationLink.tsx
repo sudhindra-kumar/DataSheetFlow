@@ -25,7 +25,7 @@ export function WhyCitationLink({
         openCitationDrawer(sourceIds, topic);
       }}
       title={`Inspect published sources (${sourceIds.join(', ')}) for ${topic}`}
-      className={`inline-flex items-center gap-1 rounded-full border border-[var(--border-strong)] bg-[var(--surface-subtle)] px-2 py-0.5 text-[11px] font-medium text-[var(--accent)] hover:border-[var(--accent)] hover:bg-[var(--accent-soft)] transition-colors ${className}`}
+      className={`inline-flex items-center gap-1 rounded-[2px] border border-[var(--border-strong)] bg-[var(--surface-subtle)] px-2 py-0.5 text-[11px] font-medium text-[var(--accent)] hover:border-[var(--accent)] hover:bg-[var(--accent-soft)] transition-colors ${className}`}
     >
       <BookCheck className="h-3 w-3 shrink-0" aria-hidden="true" />
       <span>{label}</span>

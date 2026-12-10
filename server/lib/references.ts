@@ -1,6 +1,6 @@
 import crypto from 'crypto';
 import type Database from 'better-sqlite3';
-import PDFDocument from 'pdfkit';
+import PDFDocument from './pdfkit.ts';
 import {
   isLinkableUrl,
   type LinkCheckStatus,

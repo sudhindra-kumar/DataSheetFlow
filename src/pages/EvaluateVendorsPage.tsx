@@ -126,7 +126,7 @@ export function EvaluateVendorsPage() {
   if (!approval.approved) {
     return (
       <div className="dsf-surface-card p-10 text-center space-y-5">
-        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[var(--accent-soft)] text-[var(--accent)]">
+        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-[2px] bg-[var(--accent-soft)] text-[var(--accent)]">
           <Lock className="h-7 w-7" />
         </div>
         <div>
@@ -139,7 +139,7 @@ export function EvaluateVendorsPage() {
         </div>
 
         {approvalReadiness.blockers.length > 0 && (
-          <div className="mx-auto max-w-xl text-left rounded-xl border border-[var(--border)] bg-[var(--surface-subtle)] p-4 space-y-2">
+          <div className="mx-auto max-w-xl text-left rounded-[2px] border border-[var(--border)] bg-[var(--surface-subtle)] p-4 space-y-2">
             <div className="text-xs font-semibold text-[var(--text)]">
               Remaining approval blockers ({approvalReadiness.blockers.length}):
             </div>
@@ -164,7 +164,7 @@ export function EvaluateVendorsPage() {
         <button
           type="button"
           onClick={() => setActivePage('review')}
-          className="dsf-btn-primary inline-flex items-center gap-2 rounded-full px-6 py-2.5 text-xs"
+          className="dsf-btn-primary inline-flex items-center gap-2 rounded-[2px] px-6 py-2.5 text-xs"
         >
           <span>Go to Step 2: Review &amp; Approve</span>
           <ArrowRight className="h-4 w-4" />
@@ -248,7 +248,7 @@ export function EvaluateVendorsPage() {
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5 shrink-0">
-          <div className="dsf-btn-secondary inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs">
+          <div className="dsf-btn-secondary inline-flex items-center gap-1.5 rounded-[2px] px-3 py-1.5 text-xs">
             <select
               value={uploadVendorId}
               onChange={(e) => setUploadVendorId(e.target.value)}
@@ -259,7 +259,7 @@ export function EvaluateVendorsPage() {
               <option value="vendor-b">Vendor B (Vortex)</option>
               <option value="vendor-c">Vendor C (Meridian)</option>
             </select>
-            <label className="cursor-pointer inline-flex items-center gap-1 rounded-full bg-[var(--accent-soft)] px-2.5 py-1 text-[11px] font-medium text-[var(--accent)] hover:opacity-90">
+            <label className="cursor-pointer inline-flex items-center gap-1 rounded-[2px] bg-[var(--accent-soft)] px-2.5 py-1 text-[11px] font-medium text-[var(--accent)] hover:opacity-90">
               <Upload className="h-3 w-3" />
               <span>{uploadingBid ? 'Parsing...' : 'Upload Offer'}</span>
               <input
@@ -296,7 +296,7 @@ export function EvaluateVendorsPage() {
           <button
             type="button"
             onClick={() => setActivePage('export')}
-            className="dsf-btn-primary inline-flex items-center gap-1.5 rounded-full px-5 py-2.5 text-xs shrink-0"
+            className="dsf-btn-primary inline-flex items-center gap-1.5 rounded-[2px] px-5 py-2.5 text-xs shrink-0"
           >
             <span>Next step: Export &amp; Clarify</span>
             <ArrowRight className="h-3.5 w-3.5" />
@@ -307,7 +307,7 @@ export function EvaluateVendorsPage() {
       {bidUploadMsg && (
         <div
           role={bidUploadMsg.isError ? 'alert' : 'status'}
-          className="rounded-xl border px-4 py-2.5 text-xs"
+          className="rounded-[2px] border px-4 py-2.5 text-xs"
           style={
             bidUploadMsg.isError
               ? {
@@ -335,7 +335,7 @@ export function EvaluateVendorsPage() {
               <h3 className="text-base font-semibold text-[var(--text)]">
                 Lifetime Energy Cost ({tcoSettings.assetLifeYears}-Year TCO)
               </h3>
-              <span className="rounded-full border border-[var(--border)] bg-[var(--surface-subtle)] px-2.5 py-0.5 text-[11px] text-[var(--text-muted)]">
+              <span className="rounded-[2px] border border-[var(--border)] bg-[var(--surface-subtle)] px-2.5 py-0.5 text-[11px] text-[var(--text-muted)]">
                 {TCO_ASSUMPTIONS_NOTE}
               </span>
             </div>
@@ -348,7 +348,7 @@ export function EvaluateVendorsPage() {
           </div>
 
           {/* Editable Assumptions Panel */}
-          <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface-subtle)] p-3.5 grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs lg:min-w-[440px]">
+          <div className="rounded-[2px] border border-[var(--border)] bg-[var(--surface-subtle)] p-3.5 grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs lg:min-w-[440px]">
             <div>
               <label htmlFor="tco-hours" className="block text-[10px] font-semibold text-[var(--text-muted)]">
                 Operating hours/yr
@@ -443,7 +443,7 @@ export function EvaluateVendorsPage() {
         </div>
 
         {/* 3-Column TCO Vendor Comparison Table */}
-        <div className="overflow-x-auto rounded-xl border border-[var(--border)]">
+        <div className="overflow-x-auto rounded-[2px] border border-[var(--border)]">
           <table className="w-full text-left text-xs border-collapse">
             <thead className="bg-[var(--bg-elevated)] text-[var(--text-muted)]">
               <tr className="border-b border-[var(--border)]">
@@ -482,7 +482,7 @@ export function EvaluateVendorsPage() {
                     <div className="mt-1 flex flex-wrap gap-1.5">
                       {vs.isCheapestToBuy && (
                         <span
-                          className="inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-semibold"
+                          className="inline-flex items-center gap-1 rounded-[2px] border px-2 py-0.5 text-[10px] font-semibold"
                           style={{
                             color: 'var(--status-unclear)',
                             backgroundColor: 'var(--status-unclear-bg)',
@@ -494,7 +494,7 @@ export function EvaluateVendorsPage() {
                       )}
                       {vs.isLowest10YrTotal && (
                         <span
-                          className="inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-semibold"
+                          className="inline-flex items-center gap-1 rounded-[2px] border px-2 py-0.5 text-[10px] font-semibold"
                           style={{
                             color: 'var(--status-compliant)',
                             backgroundColor: 'var(--status-compliant-bg)',
@@ -576,7 +576,7 @@ export function EvaluateVendorsPage() {
               Click any cell for &ldquo;Why this value?&rdquo;
             </span>
           </div>
-          <div className="flex items-center gap-1 rounded-full border border-[var(--border)] bg-[var(--surface-subtle)] p-0.5">
+          <div className="flex items-center gap-1 rounded-[2px] border border-[var(--border)] bg-[var(--surface-subtle)] p-0.5">
             {(
               [
                 { id: 'all', label: 'All Rows' },
@@ -588,7 +588,7 @@ export function EvaluateVendorsPage() {
                 key={f.id}
                 type="button"
                 onClick={() => setFilter(f.id)}
-                className={`rounded-full px-3 py-1 text-xs font-medium transition-colors ${
+                className={`rounded-[2px] px-3 py-1 text-xs font-medium transition-colors ${
                   filter === f.id
                     ? 'bg-[var(--surface-strong)] text-[var(--text)] border border-[var(--border-strong)] shadow-xs'
                     : 'text-[var(--text-muted)] hover:text-[var(--text)] border border-transparent'
@@ -644,7 +644,7 @@ export function EvaluateVendorsPage() {
                                 e.currentTarget
                               )
                             }
-                            className="dsf-surface-card-interactive w-full rounded-xl border border-[var(--border)] bg-[var(--surface-subtle)] p-2.5 text-left transition-colors space-y-1"
+                            className="dsf-surface-card-interactive w-full rounded-[2px] border border-[var(--border)] bg-[var(--surface-subtle)] p-2.5 text-left transition-colors space-y-1"
                           >
                             <div className="flex items-center justify-between gap-1.5">
                               <StatusBadge status={cell.status} compact />
@@ -833,7 +833,7 @@ export function EvaluateVendorsPage() {
             {physicsResults.map((p) => (
               <div
                 key={p.vendorId}
-                className="rounded-xl border border-[var(--border)] bg-[var(--surface-subtle)] p-3.5 text-xs space-y-2"
+                className="rounded-[2px] border border-[var(--border)] bg-[var(--surface-subtle)] p-3.5 text-xs space-y-2"
               >
                 <div className="flex items-center justify-between">
                   <span className="font-semibold text-[var(--text)]">{p.vendorName}</span>
@@ -926,7 +926,7 @@ export function EvaluateVendorsPage() {
           {vendors.map((v) => (
             <div
               key={v.id}
-              className="rounded-xl border border-[var(--border)] bg-[var(--surface-subtle)] p-4 text-xs flex flex-col justify-between"
+              className="rounded-[2px] border border-[var(--border)] bg-[var(--surface-subtle)] p-4 text-xs flex flex-col justify-between"
             >
               <div>
                 <div className="flex items-center justify-between mb-2">
@@ -948,7 +948,7 @@ export function EvaluateVendorsPage() {
                     {v.exceptions.map((ex) => (
                       <div
                         key={ex.id}
-                        className="rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] p-3 space-y-1.5"
+                        className="rounded-[2px] border border-[var(--border)] bg-[var(--bg-elevated)] p-3 space-y-1.5"
                       >
                         <div className="font-semibold" style={{ color: 'var(--status-deviating)' }}>
                           {ex.type === 'self_contradiction'
@@ -1005,7 +1005,7 @@ export function EvaluateVendorsPage() {
             </div>
             <div className="flex items-center gap-2">
               <span
-                className="rounded-full border px-2.5 py-0.5 font-mono text-[11px] font-semibold"
+                className="rounded-[2px] border px-2.5 py-0.5 font-mono text-[11px] font-semibold"
                 style={
                   weightSum === 100
                     ? {
@@ -1026,7 +1026,7 @@ export function EvaluateVendorsPage() {
                 <button
                   type="button"
                   onClick={normalizeWeights}
-                  className="dsf-btn-secondary rounded-full px-2.5 py-0.5 text-[11px] font-medium"
+                  className="dsf-btn-secondary rounded-[2px] px-2.5 py-0.5 text-[11px] font-medium"
                 >
                   Normalize to 100%
                 </button>
@@ -1078,9 +1078,9 @@ export function EvaluateVendorsPage() {
                     {vs.totalScore} / 100
                   </span>
                 </div>
-                <div className="h-2.5 w-full rounded-full bg-[var(--surface-subtle)] border border-[var(--border)] overflow-hidden">
+                <div className="h-2.5 w-full rounded-[2px] bg-[var(--surface-subtle)] border border-[var(--border)] overflow-hidden">
                   <div
-                    className="h-full rounded-full transition-all duration-300"
+                    className="h-full rounded-[2px] transition-all duration-300"
                     style={{
                       width: `${vs.totalScore}%`,
                       backgroundColor:
@@ -1110,7 +1110,7 @@ export function EvaluateVendorsPage() {
             {allDeviatingCells.map((cell) => (
               <div
                 key={`${cell.vendorId}-${cell.requirementId}`}
-                className="rounded-xl border border-[var(--border)] bg-[var(--surface-subtle)] p-2.5 text-[11px]"
+                className="rounded-[2px] border border-[var(--border)] bg-[var(--surface-subtle)] p-2.5 text-[11px]"
               >
                 <div className="font-semibold text-[var(--text)]">
                   {cell.vendorId.toUpperCase()} · {cell.requirementLabel}
@@ -1157,7 +1157,7 @@ export function EvaluateVendorsPage() {
       {/* Exception Source Quote Modal */}
       {selectedException && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/65 backdrop-blur-xs p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4"
           role="dialog"
           aria-modal="true"
           aria-label="Vendor exception source"
@@ -1188,13 +1188,13 @@ export function EvaluateVendorsPage() {
               </button>
             </div>
             <p className="text-[var(--text)]">{selectedException.summary}</p>
-            <blockquote className="rounded-xl border border-[var(--border)] bg-[var(--surface-subtle)] p-3 font-mono text-[11px] text-[var(--text-muted)]">
+            <blockquote className="rounded-[2px] border border-[var(--border)] bg-[var(--surface-subtle)] p-3 font-mono text-[11px] text-[var(--text-muted)]">
               &ldquo;{selectedException.quotedText}&rdquo;
             </blockquote>
             {selectedException.consequence && (
               <div
                 title={CONSEQUENCE_TOOLTIP_NOTE}
-                className="rounded-xl border px-3 py-2 text-[11px]"
+                className="rounded-[2px] border px-3 py-2 text-[11px]"
                 style={{
                   backgroundColor: 'var(--status-unclear-bg)',
                   borderColor: 'var(--status-unclear-border)',

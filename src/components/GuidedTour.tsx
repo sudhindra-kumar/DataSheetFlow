@@ -76,7 +76,7 @@ export function GuidedTour() {
   return (
     <AnimatePresence>
       <div
-        className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/65 backdrop-blur-xs p-4"
+        className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/70 p-4"
         role="dialog"
         aria-modal="true"
         aria-label="Guided product tour"
@@ -90,7 +90,7 @@ export function GuidedTour() {
         >
           <div className="flex items-start justify-between gap-4">
             <div className="flex items-center gap-2.5">
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--accent-soft)] text-[var(--accent)]">
+              <span className="flex h-9 w-9 items-center justify-center rounded-[2px] bg-[var(--accent-soft)] text-[var(--accent)]">
                 <Compass className="h-5 w-5" />
               </span>
               <div>
@@ -122,7 +122,7 @@ export function GuidedTour() {
                   setTourStep(idx);
                   setActivePage(s.targetPage);
                 }}
-                className="h-1.5 flex-1 rounded-full transition-colors"
+                className="h-1.5 flex-1 rounded-[2px] transition-colors"
                 style={{
                   backgroundColor:
                     idx === tourStep
@@ -148,7 +148,7 @@ export function GuidedTour() {
                 <button
                   type="button"
                   onClick={handlePrev}
-                  className="dsf-btn-secondary rounded-full px-4 py-2 text-xs font-medium"
+                  className="dsf-btn-secondary rounded-[2px] px-4 py-2 text-xs font-medium"
                 >
                   Back
                 </button>
@@ -159,7 +159,7 @@ export function GuidedTour() {
                   setActivePage(current.targetPage);
                   handleNext();
                 }}
-                className="dsf-btn-primary inline-flex items-center gap-1.5 rounded-full px-5 py-2 text-xs"
+                className="dsf-btn-primary inline-flex items-center gap-1.5 rounded-[2px] px-5 py-2 text-xs"
               >
                 {isLast ? (
                   <>

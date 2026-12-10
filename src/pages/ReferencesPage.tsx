@@ -65,7 +65,7 @@ function StatusBadge({ status }: { status: ReferenceStatus }) {
   const { color, bg, border, Icon } = cfg[status];
   return (
     <span
-      className="inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[11px] font-semibold"
+      className="inline-flex items-center gap-1 rounded-[2px] border px-2.5 py-0.5 text-[11px] font-semibold"
       style={{ color, backgroundColor: bg, borderColor: border }}
     >
       <Icon className="h-3 w-3 shrink-0" aria-hidden="true" />
@@ -96,7 +96,7 @@ function LinkStatusBadge({ status, detail }: { status: LinkCheckStatus | null; d
 
   return (
     <div
-      className="inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-mono"
+      className="inline-flex items-center gap-1 rounded-[2px] border px-2 py-0.5 text-[10px] font-mono"
       style={{ color, backgroundColor: bg, borderColor: border }}
       title={detail ?? undefined}
     >
@@ -136,7 +136,7 @@ function StrengthChip({ strength }: { strength: EvidenceStrength }) {
   const st = map[strength];
   return (
     <span
-      className="inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[11px] font-semibold"
+      className="inline-flex items-center gap-1 rounded-[2px] border px-2.5 py-0.5 text-[11px] font-semibold"
       style={{ color: st.color, backgroundColor: st.bg, borderColor: st.border }}
     >
       {strength === 'Vendor statement' && <ShieldAlert className="h-3 w-3 shrink-0" />}
@@ -152,7 +152,7 @@ function ProgressRing({ verified, total }: { verified: number; total: number }) 
   const dashOffset = circumference * (1 - pct);
 
   return (
-    <div className="flex items-center gap-3.5 rounded-2xl border border-[var(--border)] bg-[var(--surface-subtle)] px-4 py-3">
+    <div className="flex items-center gap-3.5 rounded-[2px] border border-[var(--border)] bg-[var(--surface-subtle)] px-4 py-3">
       <div className="relative h-14 w-14 shrink-0">
         <svg className="h-14 w-14 -rotate-90" viewBox="0 0 60 60" aria-hidden="true">
           <circle
@@ -418,7 +418,7 @@ export function ReferencesPage() {
       {/* Honest Banner */}
       <div
         role="status"
-        className="flex items-start gap-3 rounded-2xl border p-4 text-xs sm:text-sm"
+        className="flex items-start gap-3 rounded-[2px] border p-4 text-xs sm:text-sm"
         style={{
           color: 'var(--status-unclear)',
           backgroundColor: 'var(--status-unclear-bg)',
@@ -453,7 +453,7 @@ export function ReferencesPage() {
                 role="tab"
                 aria-selected={active}
                 onClick={() => setReferencesTab(t.key)}
-                className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold transition-colors ${
+                className={`inline-flex items-center gap-2 rounded-[2px] px-4 py-2 text-xs font-semibold transition-colors ${
                   active
                     ? 'bg-[var(--primary)] text-[var(--accent-contrast)] shadow-xs'
                     : 'border border-[var(--border)] bg-[var(--surface-subtle)] text-[var(--text-muted)] hover:text-[var(--text)]'
@@ -461,7 +461,7 @@ export function ReferencesPage() {
               >
                 <span>{t.label}</span>
                 <span
-                  className={`rounded-full px-1.5 py-0.5 font-mono text-[10px] ${
+                  className={`rounded-[2px] px-1.5 py-0.5 font-mono text-[10px] ${
                     active ? 'bg-black/15 text-current' : 'bg-[var(--bg-elevated)] text-[var(--text-muted)]'
                   }`}
                 >
@@ -477,7 +477,7 @@ export function ReferencesPage() {
             type="button"
             disabled={checkingLinks}
             onClick={() => void handleCheckLinks()}
-            className="dsf-btn-secondary inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-medium disabled:opacity-50"
+            className="dsf-btn-secondary inline-flex items-center gap-1.5 rounded-[2px] px-3.5 py-2 text-xs font-medium disabled:opacity-50"
           >
             <RefreshCw className={`h-3.5 w-3.5 ${checkingLinks ? 'animate-spin' : ''}`} />
             <span>{checkingLinks ? 'Checking links...' : 'Check links'}</span>
@@ -486,7 +486,7 @@ export function ReferencesPage() {
           <button
             type="button"
             onClick={() => window.print()}
-            className="dsf-btn-secondary inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-medium"
+            className="dsf-btn-secondary inline-flex items-center gap-1.5 rounded-[2px] px-3.5 py-2 text-xs font-medium"
           >
             <Printer className="h-3.5 w-3.5" />
             <span className="hidden sm:inline">Print sheet</span>
@@ -497,7 +497,7 @@ export function ReferencesPage() {
               type="button"
               onClick={() => setExportOpen((v) => !v)}
               aria-expanded={exportOpen}
-              className="dsf-btn-primary inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs"
+              className="dsf-btn-primary inline-flex items-center gap-1.5 rounded-[2px] px-4 py-2 text-xs"
             >
               <Download className="h-3.5 w-3.5" />
               <span>Export list</span>
@@ -552,7 +552,7 @@ export function ReferencesPage() {
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search by ID (S1, D-01), title, publisher, or topic..."
             aria-label="Search references"
-            className="w-full rounded-full border border-[var(--border)] bg-[var(--surface-subtle)] py-1.5 pl-8 pr-3 text-xs text-[var(--text)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent)] focus:outline-none"
+            className="w-full rounded-[2px] border border-[var(--border)] bg-[var(--surface-subtle)] py-1.5 pl-8 pr-3 text-xs text-[var(--text)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent)] focus:outline-none"
           />
         </div>
 
@@ -562,7 +562,7 @@ export function ReferencesPage() {
               value={typeFilter}
               onChange={(e) => setTypeFilter(e.target.value)}
               aria-label="Filter by source type"
-              className="rounded-full border border-[var(--border)] bg-[var(--surface-subtle)] px-3 py-1.5 text-xs text-[var(--text)]"
+              className="rounded-[2px] border border-[var(--border)] bg-[var(--surface-subtle)] px-3 py-1.5 text-xs text-[var(--text)]"
             >
               <option value="all">All types</option>
               {REFERENCE_KINDS.map((k) => (
@@ -576,7 +576,7 @@ export function ReferencesPage() {
               value={moduleFilter}
               onChange={(e) => setModuleFilter(e.target.value)}
               aria-label="Filter by app module"
-              className="rounded-full border border-[var(--border)] bg-[var(--surface-subtle)] px-3 py-1.5 text-xs text-[var(--text)]"
+              className="rounded-[2px] border border-[var(--border)] bg-[var(--surface-subtle)] px-3 py-1.5 text-xs text-[var(--text)]"
             >
               <option value="all">All modules</option>
               {moduleOptions.map((m) => (
@@ -590,7 +590,7 @@ export function ReferencesPage() {
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
               aria-label="Filter by verification status"
-              className="rounded-full border border-[var(--border)] bg-[var(--surface-subtle)] px-3 py-1.5 text-xs text-[var(--text)]"
+              className="rounded-[2px] border border-[var(--border)] bg-[var(--surface-subtle)] px-3 py-1.5 text-xs text-[var(--text)]"
             >
               <option value="all">All statuses</option>
               <option value="Unverified">Unverified</option>
@@ -603,7 +603,7 @@ export function ReferencesPage() {
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as 'id' | 'status' | 'type' | 'publisher')}
               aria-label="Sort sources"
-              className="rounded-full border border-[var(--border)] bg-[var(--surface-subtle)] px-3 py-1.5 text-xs text-[var(--text)]"
+              className="rounded-[2px] border border-[var(--border)] bg-[var(--surface-subtle)] px-3 py-1.5 text-xs text-[var(--text)]"
             >
               <option value="id">Sort: ID (S1–S34)</option>
               <option value="status">Sort: Status</option>
@@ -618,7 +618,7 @@ export function ReferencesPage() {
             value={tierFilter}
             onChange={(e) => setTierFilter(e.target.value)}
             aria-label="Filter by data tier"
-            className="rounded-full border border-[var(--border)] bg-[var(--surface-subtle)] px-3 py-1.5 text-xs text-[var(--text)]"
+            className="rounded-[2px] border border-[var(--border)] bg-[var(--surface-subtle)] px-3 py-1.5 text-xs text-[var(--text)]"
           >
             <option value="all">All tiers</option>
             <option value="A">Tier A · Published original</option>
@@ -658,7 +658,7 @@ export function ReferencesPage() {
                       <span className="rounded-lg border border-[var(--border-strong)] bg-[var(--surface-subtle)] px-2.5 py-0.5 font-mono text-xs font-bold text-[var(--accent)]">
                         {src.id}
                       </span>
-                      <span className="rounded-full border border-[var(--border)] bg-[var(--surface-subtle)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--text-muted)]">
+                      <span className="rounded-[2px] border border-[var(--border)] bg-[var(--surface-subtle)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--text-muted)]">
                         {src.kind}
                       </span>
                     </div>
@@ -678,7 +678,7 @@ export function ReferencesPage() {
 
                   {src.vendorClaim && (
                     <div
-                      className="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px] font-semibold"
+                      className="inline-flex items-center gap-1.5 rounded-[2px] border px-2.5 py-0.5 text-[11px] font-semibold"
                       style={{
                         color: 'var(--status-stale)',
                         backgroundColor: 'var(--status-stale-bg)',
@@ -692,7 +692,7 @@ export function ReferencesPage() {
 
                   {src.caution && (
                     <div
-                      className="flex items-start gap-2 rounded-xl border p-2.5 text-[11px]"
+                      className="flex items-start gap-2 rounded-[2px] border p-2.5 text-[11px]"
                       style={{
                         color: 'var(--status-unclear)',
                         backgroundColor: 'var(--status-unclear-bg)',
@@ -708,7 +708,7 @@ export function ReferencesPage() {
 
                   {!linkable && (
                     <div
-                      className="flex items-start gap-2 rounded-xl border p-2.5 text-[11px]"
+                      className="flex items-start gap-2 rounded-[2px] border p-2.5 text-[11px]"
                       style={{
                         color: 'var(--status-unclear)',
                         backgroundColor: 'var(--status-unclear-bg)',
@@ -738,7 +738,7 @@ export function ReferencesPage() {
                           key={`${src.id}-${u.label}`}
                           type="button"
                           onClick={() => setActivePage(u.page)}
-                          className="rounded-full border border-[var(--border)] bg-[var(--surface-subtle)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--text)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors"
+                          className="rounded-[2px] border border-[var(--border)] bg-[var(--surface-subtle)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--text)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors"
                         >
                           {u.label} →
                         </button>
@@ -747,7 +747,7 @@ export function ReferencesPage() {
                   )}
 
                   {src.latestCheck && (
-                    <div className="rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] px-3 py-2 text-[11px] text-[var(--text-muted)] space-y-0.5">
+                    <div className="rounded-[2px] border border-[var(--border)] bg-[var(--bg-elevated)] px-3 py-2 text-[11px] text-[var(--text-muted)] space-y-0.5">
                       <div>
                         Checked by <strong className="text-[var(--text)]">{src.latestCheck.reviewerName}</strong> (
                         {src.latestCheck.role}) on {new Date(src.latestCheck.checkedAt).toLocaleDateString()}
@@ -772,7 +772,7 @@ export function ReferencesPage() {
                         href={src.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 rounded-full border border-[var(--border-strong)] bg-[var(--surface-subtle)] px-3 py-1.5 text-xs font-medium text-[var(--accent)] hover:border-[var(--accent)]"
+                        className="inline-flex items-center gap-1 rounded-[2px] border border-[var(--border-strong)] bg-[var(--surface-subtle)] px-3 py-1.5 text-xs font-medium text-[var(--accent)] hover:border-[var(--accent)]"
                       >
                         <ExternalLink className="h-3.5 w-3.5" />
                         <span>Open source</span>
@@ -782,7 +782,7 @@ export function ReferencesPage() {
                     <button
                       type="button"
                       onClick={() => handleCopyCitation(src)}
-                      className="inline-flex items-center gap-1 rounded-full border border-[var(--border)] bg-[var(--surface-subtle)] px-2.5 py-1.5 text-xs text-[var(--text-muted)] hover:text-[var(--text)]"
+                      className="inline-flex items-center gap-1 rounded-[2px] border border-[var(--border)] bg-[var(--surface-subtle)] px-2.5 py-1.5 text-xs text-[var(--text-muted)] hover:text-[var(--text)]"
                     >
                       {copiedId === src.id ? (
                         <Check className="h-3.5 w-3.5" style={{ color: 'var(--status-compliant)' }} />
@@ -796,7 +796,7 @@ export function ReferencesPage() {
                       <button
                         type="button"
                         onClick={() => setHistorySource(src)}
-                        className="inline-flex items-center gap-1 rounded-full border border-[var(--border)] bg-[var(--surface-subtle)] px-2.5 py-1.5 text-xs text-[var(--text-muted)] hover:text-[var(--text)]"
+                        className="inline-flex items-center gap-1 rounded-[2px] border border-[var(--border)] bg-[var(--surface-subtle)] px-2.5 py-1.5 text-xs text-[var(--text-muted)] hover:text-[var(--text)]"
                       >
                         <History className="h-3.5 w-3.5" />
                         <span>History ({src.history.length})</span>
@@ -808,7 +808,7 @@ export function ReferencesPage() {
                     <button
                       type="button"
                       onClick={() => openMarkModal(src)}
-                      className="dsf-btn-primary rounded-full px-3.5 py-1.5 text-xs"
+                      className="dsf-btn-primary rounded-[2px] px-3.5 py-1.5 text-xs"
                     >
                       Mark status
                     </button>
@@ -869,13 +869,13 @@ export function ReferencesPage() {
                       <button
                         type="button"
                         onClick={() => openCitationDrawer([d.sourceId], d.id)}
-                        className="rounded-full border border-[var(--border-strong)] bg-[var(--surface-subtle)] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[var(--accent)] hover:border-[var(--accent)]"
+                        className="rounded-[2px] border border-[var(--border-strong)] bg-[var(--surface-subtle)] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[var(--accent)] hover:border-[var(--accent)]"
                       >
                         {d.sourceId}
                       </button>
                     </td>
                     <td className="px-4 py-3 whitespace-nowrap">
-                      <span className="rounded-full border border-[var(--border-strong)] bg-[var(--surface-subtle)] px-2.5 py-0.5 font-mono text-[11px] font-semibold">
+                      <span className="rounded-[2px] border border-[var(--border-strong)] bg-[var(--surface-subtle)] px-2.5 py-0.5 font-mono text-[11px] font-semibold">
                         Tier {d.tier}
                       </span>
                     </td>
@@ -890,7 +890,7 @@ export function ReferencesPage() {
                     <td className="px-4 py-3 whitespace-nowrap font-mono text-[11px]">
                       {d.runCount > 0 ? (
                         <span
-                          className="inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5"
+                          className="inline-flex items-center gap-1 rounded-[2px] border px-2.5 py-0.5"
                           style={{
                             color: 'var(--status-compliant)',
                             backgroundColor: 'var(--status-compliant-bg)',
@@ -957,7 +957,7 @@ export function ReferencesPage() {
                             key={sid}
                             type="button"
                             onClick={() => openCitationDrawer([sid], c.claimId)}
-                            className="rounded-full border border-[var(--border-strong)] bg-[var(--surface-subtle)] px-2 py-0.5 font-mono text-[11px] font-semibold text-[var(--accent)] hover:border-[var(--accent)]"
+                            className="rounded-[2px] border border-[var(--border-strong)] bg-[var(--surface-subtle)] px-2 py-0.5 font-mono text-[11px] font-semibold text-[var(--accent)] hover:border-[var(--accent)]"
                           >
                             {sid}
                           </button>
@@ -997,7 +997,7 @@ export function ReferencesPage() {
           {unlabelledCount > 0 && (
             <div
               role="alert"
-              className="flex items-start gap-3 rounded-2xl border p-4 text-xs"
+              className="flex items-start gap-3 rounded-[2px] border p-4 text-xs"
               style={{
                 color: 'var(--status-unclear)',
                 backgroundColor: 'var(--status-unclear-bg)',
@@ -1046,12 +1046,12 @@ export function ReferencesPage() {
                       </td>
                       <td className="px-4 py-3 whitespace-nowrap">
                         {doc.dataTier ? (
-                          <span className="rounded-full border border-[var(--border-strong)] bg-[var(--accent-soft)] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[var(--accent)]">
+                          <span className="rounded-[2px] border border-[var(--border-strong)] bg-[var(--accent-soft)] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[var(--accent)]">
                             Tier {doc.dataTier}
                           </span>
                         ) : (
                           <span
-                            className="inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[11px] font-semibold"
+                            className="inline-flex items-center gap-1 rounded-[2px] border px-2.5 py-0.5 text-[11px] font-semibold"
                             style={{
                               color: 'var(--status-unclear)',
                               backgroundColor: 'var(--status-unclear-bg)',
@@ -1117,7 +1117,7 @@ export function ReferencesPage() {
       {/* MARK VERIFICATION STATUS MODAL */}
       {editingSource && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/65 backdrop-blur-xs p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4"
           role="dialog"
           aria-modal="true"
           aria-label={`Mark verification status for ${editingSource.id}`}
@@ -1145,7 +1145,7 @@ export function ReferencesPage() {
               </button>
             </div>
 
-            <div className="rounded-xl border border-[var(--border)] bg-[var(--surface-subtle)] px-3 py-2 text-[11px] text-[var(--text-muted)] flex flex-wrap justify-between gap-2">
+            <div className="rounded-[2px] border border-[var(--border)] bg-[var(--surface-subtle)] px-3 py-2 text-[11px] text-[var(--text-muted)] flex flex-wrap justify-between gap-2">
               <span>
                 Reviewer: <strong className="text-[var(--text)]">{session?.name}</strong> ({session?.role})
               </span>
@@ -1167,7 +1167,7 @@ export function ReferencesPage() {
                       disabled={disabled}
                       onClick={() => setNextStatus(st)}
                       title={disabled ? 'No link retrieved — supply URL/copy before verifying' : undefined}
-                      className={`rounded-xl border px-3 py-2 text-xs font-semibold transition-colors disabled:opacity-40 disabled:cursor-not-allowed ${
+                      className={`rounded-[2px] border px-3 py-2 text-xs font-semibold transition-colors disabled:opacity-40 disabled:cursor-not-allowed ${
                         active
                           ? 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--text)]'
                           : 'border-[var(--border)] bg-[var(--surface-subtle)] text-[var(--text-muted)]'
@@ -1202,7 +1202,7 @@ export function ReferencesPage() {
                     ? 'Explain why this source was rejected (min 10 chars)...'
                     : 'Record clause, page number, or observation...'
                 }
-                className="mt-1 w-full rounded-xl border border-[var(--border-strong)] bg-[var(--surface-subtle)] px-3 py-2 text-xs text-[var(--text)] focus:border-[var(--accent)] focus:outline-none"
+                className="mt-1 w-full rounded-[2px] border border-[var(--border-strong)] bg-[var(--surface-subtle)] px-3 py-2 text-xs text-[var(--text)] focus:border-[var(--accent)] focus:outline-none"
               />
             </div>
 
@@ -1215,7 +1215,7 @@ export function ReferencesPage() {
               </label>
               <label
                 htmlFor="ref-evidence-file"
-                className="mt-1 flex cursor-pointer items-center gap-2 rounded-xl border border-dashed border-[var(--border-strong)] bg-[var(--surface-subtle)] px-3 py-2 text-xs text-[var(--text-muted)] hover:border-[var(--accent)]"
+                className="mt-1 flex cursor-pointer items-center gap-2 rounded-[2px] border border-dashed border-[var(--border-strong)] bg-[var(--surface-subtle)] px-3 py-2 text-xs text-[var(--text-muted)] hover:border-[var(--accent)]"
               >
                 <Upload className="h-3.5 w-3.5 text-[var(--accent)]" />
                 <span className="truncate">
@@ -1233,7 +1233,7 @@ export function ReferencesPage() {
             {checkError && (
               <div
                 role="alert"
-                className="rounded-xl border px-3 py-2 text-xs"
+                className="rounded-[2px] border px-3 py-2 text-xs"
                 style={{
                   color: 'var(--status-deviating)',
                   backgroundColor: 'var(--status-deviating-bg)',
@@ -1248,14 +1248,14 @@ export function ReferencesPage() {
               <button
                 type="button"
                 onClick={() => setEditingSource(null)}
-                className="dsf-btn-secondary rounded-full px-4 py-2 text-xs font-medium"
+                className="dsf-btn-secondary rounded-[2px] px-4 py-2 text-xs font-medium"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={savingCheck}
-                className="dsf-btn-primary rounded-full px-5 py-2 text-xs disabled:opacity-50"
+                className="dsf-btn-primary rounded-[2px] px-5 py-2 text-xs disabled:opacity-50"
               >
                 {savingCheck ? 'Saving...' : 'Save check'}
               </button>
@@ -1267,7 +1267,7 @@ export function ReferencesPage() {
       {/* CHECK HISTORY MODAL */}
       {historySource && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/65 backdrop-blur-xs p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4"
           role="dialog"
           aria-modal="true"
           aria-label={`Check history for ${historySource.id}`}
@@ -1296,7 +1296,7 @@ export function ReferencesPage() {
               {historySource.history.map((h) => (
                 <div
                   key={h.id}
-                  className="rounded-xl border border-[var(--border)] bg-[var(--surface-subtle)] p-3 text-xs space-y-1"
+                  className="rounded-[2px] border border-[var(--border)] bg-[var(--surface-subtle)] p-3 text-xs space-y-1"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <StatusBadge status={h.status} />

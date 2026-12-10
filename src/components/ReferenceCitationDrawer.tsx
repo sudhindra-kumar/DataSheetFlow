@@ -51,7 +51,7 @@ function StatusChip({ status }: { status: ReferenceStatus }) {
   const { color, bg, border, Icon } = styles[status];
   return (
     <span
-      className="inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] font-semibold"
+      className="inline-flex items-center gap-1 rounded-[2px] border px-2 py-0.5 text-[11px] font-semibold"
       style={{ color, backgroundColor: bg, borderColor: border }}
     >
       <Icon className="h-3 w-3 shrink-0" aria-hidden="true" />
@@ -129,7 +129,7 @@ export function ReferenceCitationDrawer({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex justify-end bg-black/65 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex justify-end bg-black/70"
       role="dialog"
       aria-modal="true"
       aria-label="Source Citations Drawer"
@@ -167,7 +167,7 @@ export function ReferenceCitationDrawer({
             return (
               <div
                 key={src.id}
-                className="rounded-2xl border border-[var(--border)] bg-[var(--surface-subtle)] p-4 space-y-2.5"
+                className="rounded-[2px] border border-[var(--border)] bg-[var(--surface-subtle)] p-4 space-y-2.5"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
@@ -186,7 +186,7 @@ export function ReferenceCitationDrawer({
 
                 {src.vendorClaim && (
                   <div
-                    className="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px] font-medium"
+                    className="inline-flex items-center gap-1.5 rounded-[2px] border px-2.5 py-0.5 text-[11px] font-medium"
                     style={{
                       color: 'var(--status-stale)',
                       backgroundColor: 'var(--status-stale-bg)',
@@ -200,7 +200,7 @@ export function ReferenceCitationDrawer({
 
                 {src.caution && (
                   <div
-                    className="flex items-start gap-2 rounded-xl border p-2.5 text-[11px]"
+                    className="flex items-start gap-2 rounded-[2px] border p-2.5 text-[11px]"
                     style={{
                       color: 'var(--status-unclear)',
                       backgroundColor: 'var(--status-unclear-bg)',
@@ -249,13 +249,13 @@ export function ReferenceCitationDrawer({
             return (
               <div
                 key={doc.id}
-                className="rounded-2xl border border-[var(--border)] bg-[var(--surface-subtle)] p-4 space-y-2"
+                className="rounded-[2px] border border-[var(--border)] bg-[var(--surface-subtle)] p-4 space-y-2"
               >
                 <div className="flex items-center justify-between gap-2">
                   <span className="rounded-md border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-2 py-0.5 font-mono text-xs font-bold text-[var(--accent)]">
                     {doc.id} (Source {doc.sourceId})
                   </span>
-                  <span className="rounded-full border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-2 py-0.5 font-mono text-[11px] text-[var(--text)]">
+                  <span className="rounded-[2px] border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-2 py-0.5 font-mono text-[11px] text-[var(--text)]">
                     Tier {doc.tier} · {tierDef?.shortLabel}
                   </span>
                 </div>
@@ -279,7 +279,7 @@ export function ReferenceCitationDrawer({
           })}
 
           {matchedSources.length === 0 && matchedDocs.length === 0 && (
-            <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface-subtle)] p-4 text-xs text-[var(--text-muted)]">
+            <div className="rounded-[2px] border border-[var(--border)] bg-[var(--surface-subtle)] p-4 text-xs text-[var(--text-muted)]">
               No matching source IDs were found in the verified reference list.
             </div>
           )}
@@ -289,7 +289,7 @@ export function ReferenceCitationDrawer({
           <button
             type="button"
             onClick={closeCitationDrawer}
-            className="dsf-btn-secondary rounded-full px-4 py-2 text-xs font-medium"
+            className="dsf-btn-secondary rounded-[2px] px-4 py-2 text-xs font-medium"
           >
             Close
           </button>
@@ -297,7 +297,7 @@ export function ReferenceCitationDrawer({
             <button
               type="button"
               onClick={openFullReferences}
-              className="dsf-btn-primary inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs"
+              className="dsf-btn-primary inline-flex items-center gap-1.5 rounded-[2px] px-4 py-2 text-xs"
             >
               <BookCheck className="h-3.5 w-3.5" />
               <span>Open References and Proof</span>

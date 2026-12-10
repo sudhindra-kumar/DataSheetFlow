@@ -78,14 +78,14 @@ export function ProofLabPage() {
         </div>
 
         {/* Rule-Pack Portability Switcher */}
-        <div className="dsf-surface-card flex flex-wrap items-center gap-1.5 rounded-full p-1.5">
+        <div className="dsf-surface-card flex flex-wrap items-center gap-1.5 rounded-[2px] p-1.5">
           <span className="px-2.5 text-[11px] font-medium text-[var(--text-muted)]">
             Equipment Pack:
           </span>
           <button
             type="button"
             onClick={() => void switchProjectType('pump')}
-            className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors ${
+            className={`rounded-[2px] px-3.5 py-1.5 text-xs font-medium transition-colors ${
               projectType === 'pump'
                 ? 'bg-[var(--accent)] text-[var(--accent-contrast)] font-semibold'
                 : 'text-[var(--text-muted)] hover:text-[var(--text)]'
@@ -96,7 +96,7 @@ export function ProofLabPage() {
           <button
             type="button"
             onClick={() => void switchProjectType('heat_exchanger')}
-            className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors ${
+            className={`rounded-[2px] px-3.5 py-1.5 text-xs font-medium transition-colors ${
               projectType === 'heat_exchanger'
                 ? 'bg-[var(--accent)] text-[var(--accent-contrast)] font-semibold'
                 : 'text-[var(--text-muted)] hover:text-[var(--text)]'
@@ -126,7 +126,7 @@ export function ProofLabPage() {
             type="button"
             disabled={runningScorecard}
             onClick={() => void handleRunScorecard()}
-            className="dsf-btn-primary inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs disabled:opacity-50"
+            className="dsf-btn-primary inline-flex items-center gap-1.5 rounded-[2px] px-4 py-2 text-xs disabled:opacity-50"
           >
             {runningScorecard ? (
               <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -138,7 +138,7 @@ export function ProofLabPage() {
         </div>
 
         {!latestScorecard ? (
-          <div className="rounded-2xl border border-dashed border-[var(--border-strong)] bg-[var(--surface-subtle)] p-8 text-center space-y-3">
+          <div className="rounded-[2px] border border-dashed border-[var(--border-strong)] bg-[var(--surface-subtle)] p-8 text-center space-y-3">
             <div className="text-sm font-semibold text-[var(--text)]">No run yet</div>
             <p className="text-xs text-[var(--text-muted)] max-w-md mx-auto">
               No blind-test scorecard run has been saved for {project?.tag ?? 'this project'} yet. Click <strong>Run test</strong> to evaluate the live parsed fields against the answer key.
@@ -147,7 +147,7 @@ export function ProofLabPage() {
               type="button"
               disabled={runningScorecard}
               onClick={() => void handleRunScorecard()}
-              className="dsf-btn-primary inline-flex items-center gap-1.5 rounded-full px-5 py-2 text-xs disabled:opacity-50"
+              className="dsf-btn-primary inline-flex items-center gap-1.5 rounded-[2px] px-5 py-2 text-xs disabled:opacity-50"
             >
               <Play className="h-3.5 w-3.5" />
               <span>Run test</span>
@@ -156,7 +156,7 @@ export function ProofLabPage() {
         ) : (
           <div className="space-y-4">
             {/* Run metadata */}
-            <div className="flex flex-wrap items-center gap-4 text-xs text-[var(--text-muted)] rounded-xl border border-[var(--border)] bg-[var(--surface-subtle)] px-4 py-2.5">
+            <div className="flex flex-wrap items-center gap-4 text-xs text-[var(--text-muted)] rounded-[2px] border border-[var(--border)] bg-[var(--surface-subtle)] px-4 py-2.5">
               <span>
                 <strong className="text-[var(--text)]">Key author:</strong> {latestScorecard.keyAuthor}
               </span>
@@ -171,7 +171,7 @@ export function ProofLabPage() {
 
             {/* Exact 4 Metrics */}
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-              <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface-subtle)] p-4">
+              <div className="rounded-[2px] border border-[var(--border)] bg-[var(--surface-subtle)] p-4">
                 <div className="text-xs font-medium text-[var(--text-muted)]">Answered fields</div>
                 <div className="mt-1 font-serif-stat text-4xl tabular-nums text-[var(--text)]">
                   {latestScorecard.answeredFields}
@@ -181,7 +181,7 @@ export function ProofLabPage() {
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface-subtle)] p-4">
+              <div className="rounded-[2px] border border-[var(--border)] bg-[var(--surface-subtle)] p-4">
                 <div className="text-xs font-medium text-[var(--text-muted)]">Correct fields</div>
                 <div
                   className="mt-1 font-serif-stat text-4xl tabular-nums"
@@ -194,7 +194,7 @@ export function ProofLabPage() {
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface-subtle)] p-4">
+              <div className="rounded-[2px] border border-[var(--border)] bg-[var(--surface-subtle)] p-4">
                 <div className="text-xs font-medium text-[var(--text-muted)]">
                   Left for the engineer
                 </div>
@@ -209,7 +209,7 @@ export function ProofLabPage() {
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface-subtle)] p-4">
+              <div className="rounded-[2px] border border-[var(--border)] bg-[var(--surface-subtle)] p-4">
                 <div className="text-xs font-medium text-[var(--text-muted)]">
                   Silent wrong answers
                 </div>
@@ -237,7 +237,7 @@ export function ProofLabPage() {
               </div>
               {latestScorecard.misses.length === 0 ? (
                 <div
-                  className="rounded-xl border p-3.5 text-xs flex items-center gap-2"
+                  className="rounded-[2px] border p-3.5 text-xs flex items-center gap-2"
                   style={{
                     color: 'var(--status-compliant)',
                     backgroundColor: 'var(--status-compliant-bg)',
@@ -250,7 +250,7 @@ export function ProofLabPage() {
                   </span>
                 </div>
               ) : (
-                <div className="overflow-x-auto rounded-xl border border-[var(--border)]">
+                <div className="overflow-x-auto rounded-[2px] border border-[var(--border)]">
                   <table className="w-full text-left text-xs border-collapse">
                     <thead className="bg-[var(--bg-elevated)] text-[var(--text-muted)]">
                       <tr>
@@ -308,7 +308,7 @@ export function ProofLabPage() {
                 type="button"
                 disabled={!trap.verified || runningTrapId !== null}
                 onClick={() => void handleRunTrap(trap.id)}
-                className={`rounded-2xl border p-4 text-left transition-colors space-y-1.5 ${
+                className={`rounded-[2px] border p-4 text-left transition-colors space-y-1.5 ${
                   !trap.verified
                     ? 'opacity-50 cursor-not-allowed border-[var(--border)] bg-[var(--surface-subtle)]'
                     : isSelected
@@ -319,13 +319,13 @@ export function ProofLabPage() {
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-xs font-semibold text-[var(--text)]">{trap.title}</span>
                   {!trap.verified ? (
-                    <span className="rounded-full border border-[var(--border)] px-2 py-0.5 text-[10px] font-mono text-[var(--text-muted)]">
+                    <span className="rounded-[2px] border border-[var(--border)] px-2 py-0.5 text-[10px] font-mono text-[var(--text-muted)]">
                       Not verified
                     </span>
                   ) : isRunning ? (
                     <Loader2 className="h-3.5 w-3.5 animate-spin text-[var(--accent)]" />
                   ) : (
-                    <span className="inline-flex items-center gap-1 rounded-full bg-[var(--bg-elevated)] border border-[var(--border-strong)] px-2.5 py-0.5 text-[10px] font-semibold text-[var(--accent)]">
+                    <span className="inline-flex items-center gap-1 rounded-[2px] bg-[var(--bg-elevated)] border border-[var(--border-strong)] px-2.5 py-0.5 text-[10px] font-semibold text-[var(--accent)]">
                       <Play className="h-2.5 w-2.5" />
                       <span>Run trap</span>
                     </span>
@@ -342,7 +342,7 @@ export function ProofLabPage() {
         {trapError && (
           <div
             role="alert"
-            className="rounded-xl border px-4 py-3 text-xs"
+            className="rounded-[2px] border px-4 py-3 text-xs"
             style={{
               color: 'var(--status-deviating)',
               backgroundColor: 'var(--status-deviating-bg)',
@@ -354,7 +354,7 @@ export function ProofLabPage() {
         )}
 
         {trapResult && (
-          <div className="rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-elevated)] p-4 space-y-3 text-xs">
+          <div className="rounded-[2px] border border-[var(--border-strong)] bg-[var(--bg-elevated)] p-4 space-y-3 text-xs">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="font-semibold text-sm text-[var(--text)]">{trapResult.title}</div>
               <StatusBadge
@@ -376,7 +376,7 @@ export function ProofLabPage() {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-              <div className="rounded-xl border border-[var(--border)] bg-[var(--surface-subtle)] p-3">
+              <div className="rounded-[2px] border border-[var(--border)] bg-[var(--surface-subtle)] p-3">
                 <div className="text-[10px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
                   What changed (Modified Copy)
                 </div>
@@ -385,7 +385,7 @@ export function ProofLabPage() {
                 </p>
               </div>
 
-              <div className="rounded-xl border border-[var(--border)] bg-[var(--surface-subtle)] p-3">
+              <div className="rounded-[2px] border border-[var(--border)] bg-[var(--surface-subtle)] p-3">
                 <div className="text-[10px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
                   Real Pipeline Outcome
                 </div>
@@ -408,7 +408,7 @@ export function ProofLabPage() {
 
             <div
               title={CONSEQUENCE_TOOLTIP_NOTE}
-              className="rounded-xl border px-3 py-2 text-xs"
+              className="rounded-[2px] border px-3 py-2 text-xs"
               style={{
                 backgroundColor: 'var(--status-unclear-bg)',
                 borderColor: 'var(--status-unclear-border)',

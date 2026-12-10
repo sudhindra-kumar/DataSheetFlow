@@ -125,7 +125,7 @@ export function ExportPage() {
   if (!approval.approved) {
     return (
       <div className="dsf-surface-card p-10 text-center space-y-5">
-        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[var(--accent-soft)] text-[var(--accent)]">
+        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-[2px] bg-[var(--accent-soft)] text-[var(--accent)]">
           <Lock className="h-7 w-7" />
         </div>
         <div>
@@ -138,7 +138,7 @@ export function ExportPage() {
         </div>
 
         {approvalReadiness.blockers.length > 0 && (
-          <div className="mx-auto max-w-xl text-left rounded-xl border border-[var(--border)] bg-[var(--surface-subtle)] p-4 space-y-2">
+          <div className="mx-auto max-w-xl text-left rounded-[2px] border border-[var(--border)] bg-[var(--surface-subtle)] p-4 space-y-2">
             <div className="text-xs font-semibold text-[var(--text)]">
               Remaining approval blockers ({approvalReadiness.blockers.length}):
             </div>
@@ -163,7 +163,7 @@ export function ExportPage() {
         <button
           type="button"
           onClick={() => setActivePage('review')}
-          className="dsf-btn-primary inline-flex items-center gap-2 rounded-full px-6 py-2.5 text-xs"
+          className="dsf-btn-primary inline-flex items-center gap-2 rounded-[2px] px-6 py-2.5 text-xs"
         >
           <span>Return to Step 2: Review &amp; Approve</span>
           <ArrowRight className="h-4 w-4" />
@@ -281,7 +281,7 @@ export function ExportPage() {
           <button
             type="button"
             onClick={() => void downloadFromServer('pdf', 'DataSheetFlow-TBE-Pack.pdf')}
-            className="dsf-btn-primary inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs"
+            className="dsf-btn-primary inline-flex items-center gap-1.5 rounded-[2px] px-4 py-2 text-xs"
           >
             <Download className="h-3.5 w-3.5" />
             <span>Download PDF Pack</span>
@@ -289,7 +289,7 @@ export function ExportPage() {
           <button
             type="button"
             onClick={() => void downloadFromServer('csv', 'DataSheetFlow-TBE-Matrix.csv')}
-            className="dsf-btn-secondary inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-medium"
+            className="dsf-btn-secondary inline-flex items-center gap-1.5 rounded-[2px] px-3.5 py-2 text-xs font-medium"
           >
             <Download className="h-3.5 w-3.5" />
             <span>CSV Matrix</span>
@@ -297,7 +297,7 @@ export function ExportPage() {
           <button
             type="button"
             onClick={() => void downloadFromServer('md', 'DataSheetFlow-TBE-Pack.md')}
-            className="dsf-btn-secondary inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-medium"
+            className="dsf-btn-secondary inline-flex items-center gap-1.5 rounded-[2px] px-3.5 py-2 text-xs font-medium"
           >
             <FileText className="h-3.5 w-3.5" />
             <span>Markdown Pack</span>
@@ -305,7 +305,7 @@ export function ExportPage() {
           <button
             type="button"
             onClick={() => window.print()}
-            className="dsf-btn-secondary inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-medium"
+            className="dsf-btn-secondary inline-flex items-center gap-1.5 rounded-[2px] px-3.5 py-2 text-xs font-medium"
           >
             <Printer className="h-3.5 w-3.5" />
             <span>Print</span>
@@ -315,7 +315,7 @@ export function ExportPage() {
 
       {exportProgress && (
         <div
-          className="rounded-xl border px-4 py-2.5 text-xs font-medium"
+          className="rounded-[2px] border px-4 py-2.5 text-xs font-medium"
           style={{
             color: 'var(--status-compliant)',
             backgroundColor: 'var(--status-compliant-bg)',
@@ -335,7 +335,7 @@ export function ExportPage() {
                 Vendor Clarification Email Drafts
               </h3>
               <span
-                className="rounded-full border px-2.5 py-0.5 text-[11px] font-semibold"
+                className="rounded-[2px] border px-2.5 py-0.5 text-[11px] font-semibold"
                 style={{
                   color: 'var(--status-unclear)',
                   backgroundColor: 'var(--status-unclear-bg)',
@@ -353,7 +353,7 @@ export function ExportPage() {
           <div
             role="tablist"
             aria-label="Vendor clarification tabs"
-            className="flex items-center gap-1 rounded-full border border-[var(--border)] bg-[var(--surface-subtle)] p-0.5"
+            className="flex items-center gap-1 rounded-[2px] border border-[var(--border)] bg-[var(--surface-subtle)] p-0.5"
           >
             {vendors.map((v) => {
               const count = evaluationCells.filter(
@@ -367,14 +367,14 @@ export function ExportPage() {
                   role="tab"
                   aria-selected={active}
                   onClick={() => setSelectedVendorId(v.id)}
-                  className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors ${
+                  className={`inline-flex items-center gap-1.5 rounded-[2px] px-3.5 py-1.5 text-xs font-medium transition-colors ${
                     active
                       ? 'bg-[var(--surface-strong)] text-[var(--text)] border border-[var(--border-strong)] shadow-xs'
                       : 'text-[var(--text-muted)] hover:text-[var(--text)] border border-transparent'
                   }`}
                 >
                   <span>{v.shortName}</span>
-                  <span className="rounded-full bg-[var(--bg-elevated)] px-1.5 py-0.2 font-mono text-[10px]">
+                  <span className="rounded-[2px] bg-[var(--bg-elevated)] px-1.5 py-0.2 font-mono text-[10px]">
                     {count}
                   </span>
                 </button>
@@ -386,7 +386,7 @@ export function ExportPage() {
         {/* Structured Clarification Table (with internal-only consequence/cell reference kept outside email) */}
         {emailRows.length === 0 ? (
           <div
-            className="rounded-xl border p-6 text-center text-xs"
+            className="rounded-[2px] border p-6 text-center text-xs"
             style={{
               color: 'var(--status-compliant)',
               backgroundColor: 'var(--status-compliant-bg)',
@@ -402,7 +402,7 @@ export function ExportPage() {
             </p>
           </div>
         ) : (
-          <div className="overflow-x-auto rounded-xl border border-[var(--border)]">
+          <div className="overflow-x-auto rounded-[2px] border border-[var(--border)]">
             <table className="w-full text-left text-xs border-collapse">
               <thead className="bg-[var(--bg-elevated)] text-[var(--text-muted)]">
                 <tr className="border-b border-[var(--border)]">
@@ -448,7 +448,7 @@ export function ExportPage() {
                             scheduleDraftSave(activeVendorId, { customQuestions: vendorQuestions });
                           }}
                           aria-label={`Edit question for ${row.mdsTag}`}
-                          className="w-full rounded-xl border border-[var(--border-strong)] bg-[var(--bg-elevated)] p-2 text-xs text-[var(--text)] focus:border-[var(--accent)] focus:outline-none"
+                          className="w-full rounded-[2px] border border-[var(--border-strong)] bg-[var(--bg-elevated)] p-2 text-xs text-[var(--text)] focus:border-[var(--accent)] focus:outline-none"
                         />
                       </td>
                       <td className="py-3 px-3 align-top space-y-1.5 bg-[var(--surface-subtle)]/50">
@@ -492,7 +492,7 @@ export function ExportPage() {
         )}
 
         {/* Email Preview + Edit + Sign-Off Gate */}
-        <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface-subtle)] p-4 space-y-4">
+        <div className="rounded-[2px] border border-[var(--border)] bg-[var(--surface-subtle)] p-4 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <div className="text-xs font-semibold text-[var(--text)]">
@@ -507,7 +507,7 @@ export function ExportPage() {
               <button
                 type="button"
                 onClick={() => setEditMode((v) => !v)}
-                className="dsf-btn-secondary inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium"
+                className="dsf-btn-secondary inline-flex items-center gap-1.5 rounded-[2px] px-3 py-1.5 text-xs font-medium"
               >
                 <Edit3 className="h-3.5 w-3.5" />
                 <span>{editMode ? 'Done editing' : 'Edit'}</span>
@@ -518,7 +518,7 @@ export function ExportPage() {
                   type="button"
                   disabled={aiPolishing}
                   onClick={() => void handlePolishWithAi()}
-                  className="dsf-btn-secondary inline-flex items-center gap-1.5 rounded-full border-[var(--accent)] px-3 py-1.5 text-xs font-medium text-[var(--accent)] disabled:opacity-50"
+                  className="dsf-btn-secondary inline-flex items-center gap-1.5 rounded-[2px] border-[var(--accent)] px-3 py-1.5 text-xs font-medium text-[var(--accent)] disabled:opacity-50"
                 >
                   <Sparkles className="h-3.5 w-3.5" />
                   <span>{aiPolishing ? 'Polishing...' : 'Polish with AI'}</span>
@@ -547,7 +547,7 @@ export function ExportPage() {
                     }));
                     scheduleDraftSave(activeVendorId, { openingText: val });
                   }}
-                  className="w-full rounded-xl border border-[var(--border-strong)] bg-[var(--bg-elevated)] p-2.5 text-xs text-[var(--text)]"
+                  className="w-full rounded-[2px] border border-[var(--border-strong)] bg-[var(--bg-elevated)] p-2.5 text-xs text-[var(--text)]"
                 />
               </div>
               <div>
@@ -568,13 +568,13 @@ export function ExportPage() {
                     }));
                     scheduleDraftSave(activeVendorId, { closingText: val });
                   }}
-                  className="w-full rounded-xl border border-[var(--border-strong)] bg-[var(--bg-elevated)] p-2.5 text-xs text-[var(--text)]"
+                  className="w-full rounded-[2px] border border-[var(--border-strong)] bg-[var(--bg-elevated)] p-2.5 text-xs text-[var(--text)]"
                 />
               </div>
             </div>
           )}
 
-          <pre className="whitespace-pre-wrap rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] p-4 text-xs font-sans leading-relaxed text-[var(--text)]">
+          <pre className="whitespace-pre-wrap rounded-[2px] border border-[var(--border)] bg-[var(--bg-elevated)] p-4 text-xs font-sans leading-relaxed text-[var(--text)]">
             {emailDraft.body}
           </pre>
 
@@ -613,7 +613,7 @@ export function ExportPage() {
                 type="button"
                 disabled={!isReviewed}
                 onClick={() => handleCopy(`Subject: ${emailDraft.subject}\n\n${emailDraft.body}`, activeVendorId)}
-                className="dsf-btn-secondary inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-medium disabled:opacity-40"
+                className="dsf-btn-secondary inline-flex items-center gap-1.5 rounded-[2px] px-4 py-1.5 text-xs font-medium disabled:opacity-40"
               >
                 <Copy className="h-3.5 w-3.5" />
                 <span>{copiedId === activeVendorId ? 'Copied!' : 'Copy'}</span>
@@ -622,7 +622,7 @@ export function ExportPage() {
               {isReviewed ? (
                 <a
                   href={`mailto:?subject=${encodeURIComponent(emailDraft.subject)}&body=${encodeURIComponent(emailDraft.body)}`}
-                  className="dsf-btn-primary inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs"
+                  className="dsf-btn-primary inline-flex items-center gap-1.5 rounded-[2px] px-4 py-1.5 text-xs"
                 >
                   <Mail className="h-3.5 w-3.5" />
                   <span>Open in mail</span>
@@ -632,7 +632,7 @@ export function ExportPage() {
                   type="button"
                   disabled
                   title="Check 'Reviewed by Elena Vance' to enable"
-                  className="dsf-btn-primary inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs opacity-40 cursor-not-allowed"
+                  className="dsf-btn-primary inline-flex items-center gap-1.5 rounded-[2px] px-4 py-1.5 text-xs opacity-40 cursor-not-allowed"
                 >
                   <Mail className="h-3.5 w-3.5" />
                   <span>Open in mail</span>
@@ -671,7 +671,7 @@ export function ExportPage() {
             type="button"
             disabled={tqC01?.status === 'Closed'}
             onClick={() => void simulateVendorCReply()}
-            className="dsf-btn-primary inline-flex items-center gap-1.5 rounded-full px-5 py-2 text-xs disabled:opacity-50 shrink-0"
+            className="dsf-btn-primary inline-flex items-center gap-1.5 rounded-[2px] px-5 py-2 text-xs disabled:opacity-50 shrink-0"
           >
             <CheckCircle2 className="h-3.5 w-3.5" />
             <span>
@@ -701,7 +701,7 @@ export function ExportPage() {
                     compact
                   />
                 </div>
-                <div className="overflow-x-auto rounded-xl border border-[var(--border)]">
+                <div className="overflow-x-auto rounded-[2px] border border-[var(--border)]">
                   <table className="w-full text-left text-xs border-collapse">
                     <thead className="bg-[var(--bg-elevated)] text-[var(--text-muted)]">
                       <tr>

@@ -55,7 +55,7 @@ export function RevisionsPage() {
           <button
             type="button"
             onClick={() => void handleApplyRevB()}
-            className="dsf-btn-primary inline-flex items-center gap-1.5 rounded-full px-5 py-2 text-xs"
+            className="dsf-btn-primary inline-flex items-center gap-1.5 rounded-[2px] px-5 py-2 text-xs"
           >
             <Upload className="h-3.5 w-3.5" />
             <span>{revBApplied ? 'Re-trigger PDS Rev B' : 'Upload PDS Rev B (110 → 125 °C)'}</span>
@@ -65,7 +65,7 @@ export function RevisionsPage() {
             <button
               type="button"
               onClick={() => void handleRerunStale()}
-              className="inline-flex items-center gap-1.5 rounded-full border px-4 py-2 text-xs font-semibold transition-opacity hover:opacity-90"
+              className="inline-flex items-center gap-1.5 rounded-[2px] border px-4 py-2 text-xs font-semibold transition-opacity hover:opacity-90"
               style={{
                 color: 'var(--status-stale)',
                 backgroundColor: 'var(--status-stale-bg)',
@@ -80,7 +80,7 @@ export function RevisionsPage() {
           <button
             type="button"
             onClick={() => setActivePage('review')}
-            className="dsf-btn-secondary inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-medium"
+            className="dsf-btn-secondary inline-flex items-center gap-1.5 rounded-[2px] px-4 py-2 text-xs font-medium"
           >
             <span>Next step: Review updated MDS</span>
             <ArrowRight className="h-3.5 w-3.5" />
@@ -91,7 +91,7 @@ export function RevisionsPage() {
       {!rippleReport ? (
         <div className="dsf-surface-card p-10 text-center">
           <div
-            className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl border"
+            className="mx-auto flex h-12 w-12 items-center justify-center rounded-[2px] border"
             style={{
               color: 'var(--status-stale)',
               backgroundColor: 'var(--status-stale-bg)',
@@ -109,7 +109,7 @@ export function RevisionsPage() {
           <button
             type="button"
             onClick={() => void handleApplyRevB()}
-            className="dsf-btn-primary mt-5 inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs"
+            className="dsf-btn-primary mt-5 inline-flex items-center gap-2 rounded-[2px] px-5 py-2.5 text-xs"
           >
             <Upload className="h-3.5 w-3.5" />
             <span>Load PDS Rev B Demo</span>
@@ -121,7 +121,7 @@ export function RevisionsPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
             <div className="lg:col-span-5 dsf-surface-card p-5">
               <h3 className="text-sm font-semibold text-[var(--text)]">Revision Diff</h3>
-              <div className="mt-3 overflow-hidden rounded-xl border border-[var(--border)]">
+              <div className="mt-3 overflow-hidden rounded-[2px] border border-[var(--border)]">
                 <table className="w-full text-xs text-left">
                   <thead className="bg-[var(--bg-elevated)] text-[var(--text-muted)]">
                     <tr>
@@ -273,7 +273,7 @@ export function RevisionsPage() {
                             animate={{ opacity: 1, x: 0 }}
                             transition={{ duration: 0.28, delay: colIdx * 0.11 }}
                             style={styleObj}
-                            className="rounded-xl border p-2.5 text-xs transition-colors"
+                            className="rounded-[2px] border p-2.5 text-xs transition-colors"
                           >
                             <div className="flex items-start gap-1.5">
                               {isCurrentlyStale ? (

@@ -39,7 +39,7 @@ export function DecisionMemoryPage() {
             onChange={(e) => setFieldSearch(e.target.value)}
             placeholder="Search by field, pump, client, or reason..."
             aria-label="Search decision memory by field"
-            className="w-full rounded-full border border-[var(--border-strong)] bg-[var(--surface-subtle)] py-2 pl-9 pr-3 text-xs text-[var(--text)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent)] focus:outline-none"
+            className="w-full rounded-[2px] border border-[var(--border-strong)] bg-[var(--surface-subtle)] py-2 pl-9 pr-3 text-xs text-[var(--text)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent)] focus:outline-none"
           />
         </div>
       </div>
@@ -100,7 +100,7 @@ export function DecisionMemoryPage() {
                     <button
                       type="button"
                       onClick={() => void toggleDecisionDoNotSuggest(m.id, !m.doNotSuggest)}
-                      className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-medium transition-colors ${
+                      className={`inline-flex items-center gap-1.5 rounded-[2px] border px-3 py-1 text-[11px] font-medium transition-colors ${
                         m.doNotSuggest
                           ? 'border-[var(--border-strong)] bg-[var(--surface-subtle)] text-[var(--text-muted)] hover:text-[var(--text)]'
                           : 'border-[var(--accent)]/40 bg-[var(--accent-soft)] text-[var(--accent)] hover:opacity-90'

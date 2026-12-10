@@ -97,8 +97,8 @@ export function StatusBadge({ status, labelOverride, compact = false }: StatusBa
   const Icon = cfg.Icon;
   return (
     <span
-      className={`inline-flex items-center gap-1 rounded-full border font-semibold whitespace-nowrap ${
-        compact ? 'px-2 py-0.5 text-[10px]' : 'px-2.5 py-0.5 text-[11px]'
+      className={`inline-flex items-center gap-1.5 rounded-[2px] border font-mono font-medium uppercase tracking-[0.06em] whitespace-nowrap ${
+        compact ? 'px-1.5 py-0.5 text-[10px]' : 'px-2 py-0.5 text-[10px]'
       }`}
       style={{
         color: cfg.color,
@@ -166,8 +166,8 @@ export function PlainMdsStatusBadge({
   const Icon = cfg.Icon;
   return (
     <span
-      className={`inline-flex items-center gap-1 rounded-full border font-semibold whitespace-nowrap ${
-        compact ? 'px-2 py-0.5 text-[10px]' : 'px-2.5 py-0.5 text-[11px]'
+      className={`inline-flex items-center gap-1.5 rounded-[2px] border font-mono font-medium uppercase tracking-[0.06em] whitespace-nowrap ${
+        compact ? 'px-1.5 py-0.5 text-[10px]' : 'px-2 py-0.5 text-[10px]'
       }`}
       style={{
         color: cfg.color,

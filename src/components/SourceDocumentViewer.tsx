@@ -254,12 +254,12 @@ export function SourceDocumentViewer({
         ) : (
           <div className="space-y-2.5 text-xs">
             {renderError && (
-              <div className="rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] p-3 text-[var(--text-muted)]">
+              <div className="rounded-[2px] border border-[var(--border)] bg-[var(--bg-elevated)] p-3 text-[var(--text-muted)]">
                 {renderError}
               </div>
             )}
             {claims.length === 0 ? (
-              <div className="rounded-xl border border-dashed border-[var(--border-strong)] p-8 text-center text-[var(--text-muted)]">
+              <div className="rounded-[2px] border border-dashed border-[var(--border-strong)] p-8 text-center text-[var(--text-muted)]">
                 Upload a Process Data Sheet (PDF, CSV, or XLSX) or load the demo package to view source provenance.
               </div>
             ) : (
@@ -270,7 +270,7 @@ export function SourceDocumentViewer({
                     key={c.id}
                     type="button"
                     onClick={() => onSelectClaim?.(c.id)}
-                    className={`w-full rounded-xl border p-3 text-left transition-colors ${
+                    className={`w-full rounded-[2px] border p-3 text-left transition-colors ${
                       isSelected
                         ? 'border-[var(--accent)] bg-[var(--accent-soft)]'
                         : 'border-[var(--border)] bg-[var(--bg-elevated)] hover:border-[var(--border-strong)]'

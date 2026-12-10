@@ -57,7 +57,7 @@ export function DecisionTrailDrawer() {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex justify-end bg-black/65 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex justify-end bg-black/70"
       role="dialog"
       aria-modal="true"
       aria-label="Decision Trail"
@@ -103,7 +103,7 @@ export function DecisionTrailDrawer() {
                 key={f.id}
                 type="button"
                 onClick={() => setFilter(f.id)}
-                className={`rounded-full px-3 py-1 text-[11px] font-medium transition-colors ${
+                className={`rounded-[2px] px-3 py-1 text-[11px] font-medium transition-colors ${
                   filter === f.id
                     ? 'bg-[var(--primary)] text-[var(--accent-contrast)]'
                     : 'border border-[var(--border)] bg-[var(--surface-subtle)] text-[var(--text-muted)] hover:text-[var(--text)]'
@@ -126,7 +126,7 @@ export function DecisionTrailDrawer() {
             return (
               <div
                 key={actionKey}
-                className="rounded-2xl border border-[var(--border)] bg-[var(--surface-subtle)] overflow-hidden"
+                className="rounded-[2px] border border-[var(--border)] bg-[var(--surface-subtle)] overflow-hidden"
               >
                 <button
                   type="button"
@@ -137,7 +137,7 @@ export function DecisionTrailDrawer() {
                     <span className="text-[var(--accent)]">
                       {ACTION_LABELS[actionKey] ?? actionKey}
                     </span>
-                    <span className="rounded-full border border-[var(--border)] px-2 py-0.5 font-mono text-[10px] text-[var(--text-muted)]">
+                    <span className="rounded-[2px] border border-[var(--border)] px-2 py-0.5 font-mono text-[10px] text-[var(--text-muted)]">
                       {entries.length}
                     </span>
                   </div>
@@ -168,7 +168,7 @@ export function DecisionTrailDrawer() {
 
                         <p className="text-[var(--text)] leading-snug">{entry.summary}</p>
 
-                        <div className="grid grid-cols-2 gap-2 rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] p-2 font-mono text-[10px]">
+                        <div className="grid grid-cols-2 gap-2 rounded-[2px] border border-[var(--border)] bg-[var(--bg-elevated)] p-2 font-mono text-[10px]">
                           <div>
                             <span className="text-[var(--text-muted)] block">Before</span>
                             <span className="text-[var(--text-muted)] break-all">
@@ -204,7 +204,7 @@ export function DecisionTrailDrawer() {
           })}
 
           {groupedByAction.length === 0 && (
-            <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface-subtle)] p-6 text-center text-xs text-[var(--text-muted)]">
+            <div className="rounded-[2px] border border-[var(--border)] bg-[var(--surface-subtle)] p-6 text-center text-xs text-[var(--text-muted)]">
               No history entries match this filter.
             </div>
           )}

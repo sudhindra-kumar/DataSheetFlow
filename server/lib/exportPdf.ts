@@ -1,4 +1,4 @@
-import PDFDocument from 'pdfkit';
+import PDFDocument from './pdfkit.ts';
 import type Database from 'better-sqlite3';
 import { type ClaimRecord, deriveMdsStatus, getProjectRules } from './rules.ts';
 import { evaluateProjectVendorsDb, scoreProjectVendorsServer, type TcoSettings, type ScoringWeights } from './scoring.ts';

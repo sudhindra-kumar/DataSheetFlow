@@ -1,6 +1,6 @@
 import fs from 'fs';
 import path from 'path';
-import PDFDocument from 'pdfkit';
+import PDFDocument from '../lib/pdfkit.ts';
 
 export const SEED_FILES_DIR = path.resolve(process.cwd(), 'server', 'seed', 'files');
 

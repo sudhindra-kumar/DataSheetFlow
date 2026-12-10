@@ -54,7 +54,7 @@ function DataSheetFlowWorkspace() {
           {actionError && (
             <div
               role="alert"
-              className="pointer-events-auto flex items-start gap-2.5 rounded-xl border border-[var(--status-deviating-border)] bg-[var(--surface-strong)] px-3.5 py-2.5 text-xs font-medium text-[var(--status-deviating)] shadow-xl"
+              className="pointer-events-auto flex items-start gap-2.5 rounded-[2px] border border-[var(--status-deviating-border)] bg-[var(--surface-strong)] px-3.5 py-2.5 text-xs font-medium text-[var(--status-deviating)]"
             >
               <AlertTriangle className="h-4 w-4 shrink-0 mt-0.5" />
               <span className="flex-1">{actionError}</span>
@@ -90,7 +90,7 @@ function DataSheetFlowWorkspace() {
                       ? 'var(--status-compliant-border)'
                       : 'var(--border-strong)',
                 }}
-                className="pointer-events-auto flex items-start gap-2.5 rounded-xl border bg-[var(--surface-strong)] px-3.5 py-2.5 text-xs font-medium shadow-xl"
+                className="pointer-events-auto flex items-start gap-2.5 rounded-[2px] border bg-[var(--surface-strong)] px-3.5 py-2.5 text-xs font-medium"
               >
                 {isErr ? (
                   <AlertTriangle className="h-4 w-4 shrink-0 mt-0.5" />
