@@ -1,0 +1,10 @@
+Parameter,Value,Unit,Notes
+Service / Fluid Name,Acidic Wastewater,Liquid,Continuous transfer
+Fluid Density,1000,kg/m3,
+Acidity / pH,3.5,pH,
+Normal Flow Rate,500,GPM (US),Mixed imperial flow
+Operating Discharge Pressure,4.0,bar(g),
+Operating Temperature,85,°C,Footnote upset: 110 °C
+Differential Head,40,m,Shut-off 52 m
+NPSH Available,6.2,m,
+Mechanical Seal Flush Plan,,,Left blank intentionally

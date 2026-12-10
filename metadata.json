@@ -1,0 +1,8 @@
+{
+  "name": "DataSheetFlow",
+  "description": "Engineering datasheet conversion, verification, and technical bid evaluation workbench with deterministic unit normalization, rule traceability, and audit governance.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

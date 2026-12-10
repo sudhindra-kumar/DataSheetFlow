@@ -1,0 +1,85 @@
+{
+  "benchmarkVersion": "1.0",
+  "projectTag": "P-101A",
+  "expectedParameters": [
+    {
+      "id": "pds-fluid",
+      "label": "Process Fluid",
+      "expectedValue": "Acidic Wastewater",
+      "expectedUnit": "",
+      "plantedError": null
+    },
+    {
+      "id": "pds-density",
+      "label": "Fluid Density",
+      "expectedValue": 1000,
+      "expectedUnit": "kg/m3",
+      "plantedError": null
+    },
+    {
+      "id": "pds-ph",
+      "label": "Fluid pH",
+      "expectedValue": 3.5,
+      "expectedUnit": "pH",
+      "plantedError": null
+    },
+    {
+      "id": "pds-flow",
+      "label": "Normal Flow Rate",
+      "expectedValue": 113.56235,
+      "expectedUnit": "m3/h",
+      "tolerance": 0.05,
+      "plantedError": "UNIT_MISMATCH_MIXED_GPM"
+    },
+    {
+      "id": "pds-pressure",
+      "label": "Operating Pressure",
+      "expectedValue": 4.0,
+      "expectedUnit": "bar",
+      "tolerance": 0.05,
+      "plantedError": null
+    },
+    {
+      "id": "pds-temp",
+      "label": "Operating Temperature",
+      "expectedState": "flagged",
+      "expectedConflictValues": [85, 110],
+      "plantedError": "CROSS_DOC_TEMP_CONFLICT"
+    },
+    {
+      "id": "pds-head",
+      "label": "Differential Head",
+      "expectedValue": 40,
+      "expectedUnit": "m",
+      "tolerance": 0.05,
+      "plantedError": null
+    },
+    {
+      "id": "pds-npsh",
+      "label": "NPSH Available",
+      "expectedValue": 6.2,
+      "expectedUnit": "m",
+      "tolerance": 0.05,
+      "plantedError": null
+    },
+    {
+      "id": "pds-viscosity",
+      "label": "Dynamic Viscosity",
+      "expectedState": "abstained",
+      "plantedError": "READER_DISAGREEMENT_ABSTENTION"
+    },
+    {
+      "id": "pds-seal-flush",
+      "label": "Seal Flush Plan",
+      "expectedStatus": "missing",
+      "plantedError": "MISSING_SEAL_FLUSH"
+    }
+  ],
+  "expectedVendorFindings": [
+    { "vendorId": "vendor-b", "requirementId": "casing", "expectedStatus": "deviating" },
+    { "vendorId": "vendor-b", "requirementId": "seal", "expectedStatus": "deviating" },
+    { "vendorId": "vendor-c", "requirementId": "motor", "expectedStatus": "deviating" },
+    { "vendorId": "vendor-c", "requirementId": "temp", "expectedStatus": "unclear" },
+    { "vendorId": "vendor-c", "requirementId": "hydro", "expectedStatus": "missing" }
+  ]
+}
